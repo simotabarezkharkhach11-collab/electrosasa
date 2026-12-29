@@ -786,6 +786,558 @@ function calcProductPrice(prod, ram, ssd) {
   return prod.price + (rOpt ? rOpt.delta : 0) + (sOpt ? sOpt.delta : 0);
 }
 
+const WORKLOAD_DATA = {
+  "hp-840-g8-i7": {
+    level: 3,
+    tierAr: "أداء احترافي عالي",
+    tierFr: "Pro Avancé",
+    quickAr: ["✓ برمجة & Docker", "✓ تصميم Adobe", "✓ مونتاج 1080p"],
+    quickFr: ["✓ Dev & Docker", "✓ Suite Adobe", "✓ Montage 1080p"],
+    appsAr: [
+      { cat: "البرمجة و Dev", tools: "VS Code, Docker, IntelliJ, SQL", badge: "ممتاز ✓", ok: true },
+      { cat: "التصميم والصور", tools: "Photoshop, Illustrator, Figma", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والفيديو", tools: "Premiere Pro, CapCut (1080p)", badge: "مناسب ✓", ok: true },
+      { cat: "الهندسة و 3D", tools: "AutoCAD 2D, Blender / Valorant", badge: "متوسط", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev & Virtualisation", tools: "VS Code, Docker, IntelliJ, SQL", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Graphisme", tools: "Photoshop, Illustrator, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Vidéo", tools: "Premiere Pro, CapCut (1080p)", badge: "Fluide ✓", ok: true },
+      { cat: "CAO 2D & Jeux", tools: "AutoCAD 2D, Blender / Valorant", badge: "Moyen", ok: false }
+    ],
+    tipAr: "مع Core i7 الجيل 11 وكارت Intel Iris Xe و 512 Go NVMe، كيصلح للمهندسين والمطورين بلا تعليق.",
+    tipFr: "Avec Core i7 11ème Gén, 16 Go et Intel Iris Xe, idéal développeurs, designers et pros exigeants."
+  },
+  "hp-8-g1a-2025": {
+    level: 4,
+    tierAr: "أداء جيل جديد IA",
+    tierFr: "Nouvelle Gén IA",
+    quickAr: ["✓ ذكاء اصطناعي NPU", "✓ برمجة & VMs", "✓ تصميم & مونتاج"],
+    quickFr: ["✓ IA Locale / NPU", "✓ Dev & VMs", "✓ Design & Vidéo"],
+    appsAr: [
+      { cat: "الذكاء الاصطناعي والبرمجة", tools: "VS Code, Docker, Python, NPU AI", badge: "قوي جداً ✓", ok: true },
+      { cat: "التصميم الاحترافي", tools: "Photoshop, Illustrator, Figma", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والفيديو", tools: "Premiere Pro, DaVinci (1080p/4K)", badge: "ممتاز ✓", ok: true },
+      { cat: "الهندسة والألعاب", tools: "AutoCAD, Radeon 840M / Valorant", badge: "جيد ✓", ok: true }
+    ],
+    appsFr: [
+      { cat: "IA & Développement", tools: "VS Code, Docker, Python, NPU AI", badge: "Ultra rapide ✓", ok: true },
+      { cat: "Design & Retouche", tools: "Photoshop, Illustrator, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Vidéo", tools: "Premiere Pro, DaVinci (1080p/4K)", badge: "Fluide ✓", ok: true },
+      { cat: "CAO & Jeux", tools: "AutoCAD, Radeon 840M / Valorant", badge: "Fluide ✓", ok: true }
+    ],
+    tipAr: "موديل 2025 برام DDR5 السريعة وكارت Radeon 840M القوية ومسرّع الذكاء الاصطناعي للمشاريع الحديثة.",
+    tipFr: "Modèle 2025 avec RAM DDR5, GPU Radeon 840M et NPU IA dédié pour tous vos workflows modernes."
+  },
+  "dell-pro-14-ultra7": {
+    level: 4,
+    tierAr: "احترافي فئة عليا",
+    tierFr: "Pro Ultra Puissant",
+    quickAr: ["✓ ذكاء اصطناعي & Data", "✓ برمجة ثقيلة", "✓ مونتاج 4K خفيف"],
+    quickFr: ["✓ IA & Data", "✓ Dev Intensif", "✓ Montage 4K"],
+    appsAr: [
+      { cat: "البرمجة الثقيلة والسحابة", tools: "Docker, Android Studio, Kubernetes", badge: "قوي جداً ✓", ok: true },
+      { cat: "البيانات والذكاء الاصطناعي", tools: "Python ML, Power BI, AI Boost", badge: "ممتاز ✓", ok: true },
+      { cat: "التصميم والمونتاج", tools: "Photoshop, Premiere, After Effects", badge: "سريع ✓", ok: true },
+      { cat: "الهندسة وتعدد المهام", tools: "AutoCAD 2D/3D, +40 Browser Tabs", badge: "ممتاز ✓", ok: true }
+    ],
+    appsFr: [
+      { cat: "Dev Lourd & Cloud", tools: "Docker, Android Studio, Kubernetes", badge: "Ultra rapide ✓", ok: true },
+      { cat: "Data & IA Locale", tools: "Python ML, Power BI, AI Boost", badge: "Fluide ✓", ok: true },
+      { cat: "Création & Vidéo", tools: "Photoshop, Premiere, After Effects", badge: "Fluide ✓", ok: true },
+      { cat: "Ingénierie & Flux Pro", tools: "AutoCAD 2D/3D, +40 Onglets Pro", badge: "Fluide ✓", ok: true }
+    ],
+    tipAr: "معالج Core Ultra 7 بـ 12 نواة ورام DDR5 وبطارية 95%؛ محطة عمل متنقلة للاستثمار طويل الأمد.",
+    tipFr: "Core Ultra 7 (12 coeurs) + DDR5 + 512 Go NVMe : puissance de station de travail ultra-mobile."
+  },
+  "hp-x360-1040-g8": {
+    level: 3,
+    tierAr: "مبدعين وشركات",
+    tierFr: "Créatifs & Business",
+    quickAr: ["✓ تاكتيل 360° للرسم", "✓ تصميم & برزنتاسيون", "✓ برمجة و Office"],
+    quickFr: ["✓ Tactile 360°", "✓ Design & Canva", "✓ Dev & Office"],
+    appsAr: [
+      { cat: "الرسم والعروض التفاعلية", tools: "Figma, Canva Pro, Prise de notes", badge: "ممتاز ✓", ok: true },
+      { cat: "تعديل الصور والديزاين", tools: "Photoshop, Lightroom, Illustrator", badge: "سريع ✓", ok: true },
+      { cat: "البرمجة والأوفيس", tools: "VS Code, Web Dev, Excel Avancé", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والفيديو", tools: "CapCut, Premiere Pro (1080p)", badge: "مناسب خفيف", ok: false }
+    ],
+    appsFr: [
+      { cat: "Tactile & Présentations", tools: "Figma, Canva Pro, Stylet / Notes", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Photo", tools: "Photoshop, Lightroom, Illustrator", badge: "Fluide ✓", ok: true },
+      { cat: "Dev & Bureautique", tools: "VS Code, Web Dev, Excel Avancé", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Vidéo", tools: "CapCut, Premiere Pro (1080p)", badge: "Léger / 1080p", ok: false }
+    ],
+    tipAr: "شاشة 360° تاكتيل فائقة الوضوح (400 nits) مثالية للمصممين، الأساتذة وعروض الشركات المباشرة.",
+    tipFr: "Écran tactile 360° lumineux (400 nits) idéal présentations clients, prise de notes et design."
+  },
+  "acer-aspire-7-gtx1650": {
+    level: 4,
+    tierAr: "أقوى غرافيك GTX",
+    tierFr: "GPU Dédiée GTX 4 Go",
+    quickAr: ["✓ مونتاج 4K & Premiere", "✓ ألعاب & Esports", "✓ هندسة 3D & Blender"],
+    quickFr: ["✓ Montage 4K", "✓ Gaming GTX", "✓ 3D & AutoCAD"],
+    appsAr: [
+      { cat: "المونتاج والخدع البصرية", tools: "Premiere Pro, After Effects, DaVinci", badge: "ممتاز ✓", ok: true },
+      { cat: "الهندسة والـ 3D", tools: "AutoCAD 3D, SolidWorks, Blender", badge: "قوي ✓", ok: true },
+      { cat: "الألعاب والـ Gaming", tools: "GTA V, FIFA, Valorant, Fortnite", badge: "سريع ✓", ok: true },
+      { cat: "البرمجة وتعدد المهام", tools: "VS Code, Android Studio, Docker", badge: "سريع ✓", ok: true }
+    ],
+    appsFr: [
+      { cat: "Montage & VFX", tools: "Premiere Pro, After Effects, DaVinci", badge: "Fluide ✓", ok: true },
+      { cat: "Architecture & 3D", tools: "AutoCAD 3D, SolidWorks, Blender", badge: "Performant ✓", ok: true },
+      { cat: "Gaming & Esports", tools: "GTA V, FIFA, Valorant, Fortnite", badge: "Fluide ✓", ok: true },
+      { cat: "Dev & Compilation", tools: "VS Code, Android Studio, Docker", badge: "Fluide ✓", ok: true }
+    ],
+    tipAr: "كارت غرافيك مخصصة NVIDIA GTX 1650 4Go كتصنع الفارق فالريندر، الألعاب وبرامج الهندسة 3D.",
+    tipFr: "Grâce à la GTX 1650 4 Go dédiée, idéal pour rendu 3D, architecture, montage vidéo et jeux."
+  },
+  "asus-vivobook-15-x1504": {
+    level: 3,
+    tierAr: "متوسط - عالي 2025",
+    tierFr: "Polyvalent 2025",
+    quickAr: ["✓ برمجة بـ 10 أنوية", "✓ تصميم & فوتوشوب", "✓ بطارية 6 سيكل فقط"],
+    quickFr: ["✓ Dev 10 Coeurs", "✓ Design & Canva", "✓ Batterie 95%"],
+    appsAr: [
+      { cat: "البرمجة والدراسة", tools: "VS Code, Python, Node, Git, SQL", badge: "سريع ✓", ok: true },
+      { cat: "التصميم ثنائي الأبعاد", tools: "Photoshop, Canva Pro, Figma", badge: "سريع ✓", ok: true },
+      { cat: "الأوفيس والفيديو", tools: "CapCut, Power BI, Office 365", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج الثقيل / الألعاب", tools: "Premiere Pro / Valorant (Bas)", badge: "مناسب خفيف", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev & Ingénierie", tools: "VS Code, Python, Node, Git, SQL", badge: "Fluide ✓", ok: true },
+      { cat: "Design 2D & Social", tools: "Photoshop, Canva Pro, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Vidéo & Data", tools: "CapCut, Power BI, Office 365", badge: "Fluide ✓", ok: true },
+      { cat: "Montage / Jeux légers", tools: "Premiere Pro / Valorant (Bas)", badge: "Léger / Moyen", ok: false }
+    ],
+    tipAr: "معالج 2025 سريع بـ 10 أنوية و 512 Go SSD وبطارية شبه جديدة؛ واعر لطلبة الهندسة والبرمجة.",
+    tipFr: "Core 5 120U 10 coeurs + 512 Go SSD + charnière 180° : parfait pour études supérieures et dev."
+  },
+  "dell-latitude-3540-i5-13": {
+    level: 3,
+    tierAr: "احترافي الجيل 13",
+    tierFr: "Pro 13ème Gén",
+    quickAr: ["✓ برمجة & Docker", "✓ محاسبة Excel كبار", "✓ تصميم & مونتاج 1080p"],
+    quickFr: ["✓ Dev & Docker", "✓ Compta / Gros Excel", "✓ Design 1080p"],
+    appsAr: [
+      { cat: "البرمجة والتطوير", tools: "VS Code, Docker, IntelliJ, VMs", badge: "سريع ✓", ok: true },
+      { cat: "المحاسبة والبيانات", tools: "Sage, Odoo, Power BI, Gros Excel", badge: "ممتاز ✓", ok: true },
+      { cat: "التصميم والصور", tools: "Photoshop, Illustrator, Figma", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والفيديو", tools: "CapCut, Premiere Pro (1080p)", badge: "مناسب ✓", ok: true }
+    ],
+    appsFr: [
+      { cat: "Dev & Virtualisation", tools: "VS Code, Docker, IntelliJ, VMs", badge: "Fluide ✓", ok: true },
+      { cat: "Compta & Data", tools: "Sage, Odoo, Power BI, Gros Excel", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Graphisme", tools: "Photoshop, Illustrator, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Vidéo", tools: "CapCut, Premiere Pro (1080p)", badge: "Fluide ✓", ok: true }
+    ],
+    tipAr: "شاشة 15.6\" وكلافي أرقام مع الجيل 13 و 512 Go SSD؛ ممتاز للشركات، المحاسبين والمبرمجين.",
+    tipFr: "i5 13ème Gén 10 coeurs avec pavé numérique et 512 Go NVMe : idéal entreprise, compta et code."
+  },
+  "dell-latitude-3540-i5-12": {
+    level: 3,
+    tierAr: "احترافي الجيل 12",
+    tierFr: "Pro 12ème Gén",
+    quickAr: ["✓ برمجة Full-Stack", "✓ محاسبة & ERP", "✓ تصميم 2D وفيديو خفيف"],
+    quickFr: ["✓ Dev Full-Stack", "✓ Compta & ERP", "✓ Design & Vidéo"],
+    appsAr: [
+      { cat: "تطوير الويب والتطبيقات", tools: "VS Code, Docker, React, SQL", badge: "سريع ✓", ok: true },
+      { cat: "التسيير والمحاسبة", tools: "Sage, EBP, Excel, Chrome (+30 tabs)", badge: "ممتاز ✓", ok: true },
+      { cat: "الديزاين والتواصل", tools: "Photoshop, Canva Pro, Figma", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والهندسة", tools: "Premiere 1080p / AutoCAD 2D", badge: "متوسط", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev Web & Mobile", tools: "VS Code, Docker, React, SQL", badge: "Fluide ✓", ok: true },
+      { cat: "Gestion & Office", tools: "Sage, EBP, Excel, Chrome (+30 tabs)", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Social", tools: "Photoshop, Canva Pro, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage & CAO", tools: "Premiere 1080p / AutoCAD 2D", badge: "Moyen", ok: false }
+    ],
+    tipAr: "توازن ممتاز في الثمن والأداء مع 10 أنوية وكارت Intel Iris Xe وشاشة IPS كبيرة 15.6\".",
+    tipFr: "10 coeurs Intel 12ème Gén, Iris Xe et Wi-Fi 6E : excellent équilibre puissance / grand écran 15.6\"."
+  },
+  "acer-aspire-lite-15": {
+    level: 3,
+    tierAr: "قوي متعدد الأنوية",
+    tierFr: "8 Coeurs Multitâche",
+    quickAr: ["✓ برمجة بـ 8 أنوية", "✓ ديزاين & فيديو 1080p", "✓ بطارية 5 سيكل فقط"],
+    quickFr: ["✓ Dev 8 Coeurs", "✓ Design & 1080p", "✓ Batterie 5 cycles"],
+    appsAr: [
+      { cat: "البرمجة والترجمة", tools: "VS Code, Docker, Java, Python", badge: "سريع جداً ✓", ok: true },
+      { cat: "الديزاين والغرافيك", tools: "Photoshop, Illustrator, Figma", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والفيديو", tools: "CapCut, Premiere Pro (1080p)", badge: "مناسب ✓", ok: true },
+      { cat: "البيانات والألعاب الخفيفة", tools: "Power BI, Excel / Valorant", badge: "جيد خفيف", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev & Compilation", tools: "VS Code, Docker, Java, Python", badge: "Très rapide ✓", ok: true },
+      { cat: "Design & Graphisme", tools: "Photoshop, Illustrator, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Vidéo", tools: "CapCut, Premiere Pro (1080p)", badge: "Fluide ✓", ok: true },
+      { cat: "Data & Jeux légers", tools: "Power BI, Excel / Valorant", badge: "Léger", ok: false }
+    ],
+    tipAr: "معالج Ryzen 7 بـ 8 أنوية حقيقية و 16 خيط وبطارية 5 دورات فقط، ممتاز للشغل الثقيل والمتعدد.",
+    tipFr: "Ryzen 7 8 coeurs / 16 threads idéal pour compilation rapide, multitâche intensif et création."
+  },
+  "lenovo-thinkpad-t14s": {
+    level: 3,
+    tierAr: "ألترابوك سليم i7",
+    tierFr: "Ultrabook Carbone i7",
+    quickAr: ["✓ برمجة & Linux", "✓ تسيير الشركات", "✓ فوتوشوب & Figma"],
+    quickFr: ["✓ Dev & Linux", "✓ Business Nomade", "✓ Design 2D"],
+    appsAr: [
+      { cat: "البرمجة والأنظمة", tools: "VS Code, Docker, Linux, Git, SSH", badge: "سريع ✓", ok: true },
+      { cat: "الأعمال والمحاسبة", tools: "Office 365, Power BI, ERP, Visio", badge: "ممتاز ✓", ok: true },
+      { cat: "التصميم والصور", tools: "Photoshop, Canva Pro, Figma", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والهندسة", tools: "CapCut 1080p / AutoCAD 2D", badge: "مناسب خفيف", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev & SysAdmin", tools: "VS Code, Docker, Linux, Git, SSH", badge: "Fluide ✓", ok: true },
+      { cat: "Business & Compta", tools: "Office 365, Power BI, ERP, Visio", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Retouche", tools: "Photoshop, Canva Pro, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage & CAO", tools: "CapCut 1080p / AutoCAD 2D", badge: "Léger", ok: false }
+    ],
+    tipAr: "سلسلة ThinkPad T بهيكل كاربون فايبر وشاشة تاكتيل؛ المفضلة عند المبرمجين ورواد الأعمال.",
+    tipFr: "Châssis carbone T14s ultra-fin avec i7, 16 Go RAM et tactile IPS : la référence des devs nomades."
+  },
+  "hp-840-g8-i5": {
+    level: 3,
+    tierAr: "متوازن قابل للتطوير",
+    tierFr: "Polyvalent Évolutif",
+    quickAr: ["✓ برمجة و Web", "✓ فوتوشوب و Figma", "✓ مونتاج 1080p"],
+    quickFr: ["✓ Dev Web & Code", "✓ Photoshop & Figma", "✓ Montage 1080p"],
+    appsAr: [
+      { cat: "البرمجة وتطوير الويب", tools: "VS Code, Node, Docker, SQL", badge: "سريع ✓", ok: true },
+      { cat: "الديزاين والصور", tools: "Photoshop, Illustrator, Canva", badge: "سريع ✓", ok: true },
+      { cat: "المونتاج والريلز", tools: "CapCut, Premiere (1080p)", badge: "مناسب ✓", ok: true },
+      { cat: "الآلات الافتراضية / 3D", tools: "VMs, Android Studio, AutoCAD 2D", badge: "أفضل بـ 32Go", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev Web & Code", tools: "VS Code, Node, Docker, SQL", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Retouche", tools: "Photoshop, Illustrator, Canva", badge: "Fluide ✓", ok: true },
+      { cat: "Montage & Réseaux", tools: "CapCut, Premiere (1080p)", badge: "Fluide ✓", ok: true },
+      { cat: "VMs & Ingénierie", tools: "VMs, Android Studio, AutoCAD 2D", badge: "Top en 32Go", ok: false }
+    ],
+    tipAr: "قابل للترقية حتى 32 Go RAM: اختار 32 Go من نافذة التفاصيل إلا كنت كتخدم بالـ Docker أو VMs ثقيلة.",
+    tipFr: "Évolutif à 32 Go RAM : passez à 32 Go dans le configurateur si vous utilisez Docker ou des VMs."
+  },
+  "dell-vostro-3500-mx350": {
+    level: 3,
+    tierAr: "كارت غرافيك MX350",
+    tierFr: "Double GPU MX350",
+    quickAr: ["✓ ديزاين & Photoshop", "✓ مونتاج & AutoCAD 2D", "✓ برمجة + ألعاب خفيفة"],
+    quickFr: ["✓ Design & Photo", "✓ Montage & AutoCAD", "✓ Dev + Jeux légers"],
+    appsAr: [
+      { cat: "التصميم والمونتاج", tools: "Photoshop, Illustrator, Premiere 1080p", badge: "سريع جداً ✓", ok: true },
+      { cat: "الهندسة والرسم", tools: "AutoCAD 2D/3D خفيف, SketchUp", badge: "ممتاز ✓", ok: true },
+      { cat: "البرمجة والمكتبيات", tools: "VS Code, Java, Office 365, Sage", badge: "سريع ✓", ok: true },
+      { cat: "الألعاب الخفيفة", tools: "Valorant, FIFA 23, GTA V (Moyen)", badge: "جيد ✓", ok: true }
+    ],
+    appsFr: [
+      { cat: "Design & Vidéo", tools: "Photoshop, Illustrator, Premiere 1080p", badge: "Très fluide ✓", ok: true },
+      { cat: "Architecture & DAO", tools: "AutoCAD 2D/3D léger, SketchUp", badge: "Fluide ✓", ok: true },
+      { cat: "Dev & Bureautique", tools: "VS Code, Java, Office 365, Sage", badge: "Fluide ✓", ok: true },
+      { cat: "Gaming E-sports", tools: "Valorant, FIFA 23, GTA V (Moyen)", badge: "Bon ✓", ok: true }
+    ],
+    tipAr: "وجود كارت غرافيك منفصلة NVIDIA MX350 كيعطيك سرعة إضافية فـ Photoshop و AutoCAD والألعاب.",
+    tipFr: "La puce NVIDIA MX350 accélère Photoshop, AutoCAD et permet de jouer confortablement en 1080p."
+  },
+  "hp-830-g7": {
+    level: 3,
+    tierAr: "خفيف للشغل والدراسة",
+    tierFr: "Ultra-Mobilité Pro",
+    quickAr: ["✓ برمجة و Web", "✓ تنقل يومي 1.2kg", "✓ كلافي AZERTY + 16 Go"],
+    quickFr: ["✓ Dev & Code", "✓ Nomade 1.2 kg", "✓ AZERTY + 16 Go"],
+    appsAr: [
+      { cat: "البرمجة والدراسة", tools: "VS Code, Python, Web Dev, PDF", badge: "سريع ✓", ok: true },
+      { cat: "الأعمال والمحاسبة", tools: "Excel Avancé, Sage, Google Docs", badge: "ممتاز ✓", ok: true },
+      { cat: "الديزاين الخفيف", tools: "Canva Pro, Figma, Photoshop خفيف", badge: "سريع ✓", ok: true },
+      { cat: "الفيديو و 3D", tools: "CapCut (1080p قصير)", badge: "خفيف فقط", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev Web & Études", tools: "VS Code, Python, Web Dev, PDF", badge: "Fluide ✓", ok: true },
+      { cat: "Business & Compta", tools: "Excel Avancé, Sage, Google Docs", badge: "Fluide ✓", ok: true },
+      { cat: "Design Web", tools: "Canva Pro, Figma, Photoshop léger", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Vidéo", tools: "CapCut (1080p court)", badge: "Léger", ok: false }
+    ],
+    tipAr: "بوزن 1.2 كلغ ورام 16 Go وكلافي فرنسي AZERTY؛ أنسب حاسوب للي كيتنقل يومياً للجامعة أو العمل.",
+    tipFr: "Seulement 1,20 kg avec clavier AZERTY et 16 Go DDR4 : conçu pour les déplacements quotidiens."
+  },
+  "lenovo-ideapad-3-r5": {
+    level: 3,
+    tierAr: "أفضل قيمة للكل",
+    tierFr: "Top Qualité / Prix",
+    quickAr: ["✓ برمجة بـ 6 أنوية", "✓ ديزاين & CapCut", "✓ 512 Go SSD كبير"],
+    quickFr: ["✓ Dev 6 Coeurs", "✓ Design & CapCut", "✓ 512 Go SSD"],
+    appsAr: [
+      { cat: "البرمجة والدراسة الجامعية", tools: "VS Code, Java, Web, Python, SQL", badge: "سريع ✓", ok: true },
+      { cat: "التصميم والصور", tools: "Photoshop, Canva Pro, Figma", badge: "سريع ✓", ok: true },
+      { cat: "مونتاج السوشيال ميديا", tools: "CapCut, Filmora, Premiere (1080p)", badge: "مناسب ✓", ok: true },
+      { cat: "المكتبيات وتعدد المهام", tools: "Excel, PPT, Meet / Zoom + 25 Tabs", badge: "سريع ✓", ok: true }
+    ],
+    appsFr: [
+      { cat: "Dev & Études Sup", tools: "VS Code, Java, Web, Python, SQL", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Photo", tools: "Photoshop, Canva Pro, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Social", tools: "CapCut, Filmora, Premiere (1080p)", badge: "Fluide ✓", ok: true },
+      { cat: "Bureautique Lourde", tools: "Excel, PPT, Meet / Zoom + 25 Tabs", badge: "Fluide ✓", ok: true }
+    ],
+    tipAr: "معالج Ryzen 5 بـ 6 أنوية مع 16 Go RAM و 512 Go SSD؛ من أحسن الصفقات للدراسة والخدمة اليومية.",
+    tipFr: "Ryzen 5 (6 coeurs) + 16 Go RAM + 512 Go SSD à 3 200 DH : rapport performance/prix imbattable."
+  },
+  "hp-840-g7": {
+    level: 2,
+    tierAr: "دراسة وشركات",
+    tierFr: "Bureautique & Études",
+    quickAr: ["✓ أوفيس ومحاسبة", "✓ دراسة وبحوث PFE", "✓ خيار 16 Go RAM"],
+    quickFr: ["✓ Office & Compta", "✓ Études & PFE", "✓ Option 16 Go"],
+    appsAr: [
+      { cat: "المكتبيات والمحاسبة", tools: "Word, Excel, PowerPoint, Sage", badge: "سريع جداً ✓", ok: true },
+      { cat: "الدراسة والبحث", tools: "PDF, Recherche Web, Zoom, Teams", badge: "ممتاز ✓", ok: true },
+      { cat: "التصميم الخفيف", tools: "Canva Pro, Figma, Photoshop خفيف", badge: "مناسب خفيف", ok: false },
+      { cat: "البرمجة وتطوير الويب", tools: "VS Code, Python, Web Dev", badge: "أفضل بـ 16Go", ok: false }
+    ],
+    appsFr: [
+      { cat: "Bureautique & Compta", tools: "Word, Excel, PowerPoint, Sage", badge: "Très fluide ✓", ok: true },
+      { cat: "Études & Visio", tools: "PDF, Navigation, Zoom, Teams", badge: "Fluide ✓", ok: true },
+      { cat: "Design Web", tools: "Canva Pro, Figma, Photoshop léger", badge: "Léger", ok: false },
+      { cat: "Dev & Multitâche", tools: "VS Code, Python, Web Dev", badge: "Mieux en 16Go", ok: false }
+    ],
+    tipAr: "بـ 8 Go ممتاز للدراسة والمكتبيات؛ وللبرمجة أو فتح عشرات الصفحات كننصحو تختار ترقية 16 Go (+300 DH).",
+    tipFr: "Idéal études et bureau en 8 Go. Passez à 16 Go (+300 DH) pour coder et éditer confortablement."
+  },
+  "hp-probook-450-g7": {
+    level: 2,
+    tierAr: "شركات ومحاسبة",
+    tierFr: "Compta & Gestion",
+    quickAr: ["✓ كلافي الأرقام", "✓ برامج المحاسبة", "✓ خيار 16 Go RAM"],
+    quickFr: ["✓ Pavé Numérique", "✓ Sage / Odoo / Excel", "✓ Option 16 Go"],
+    appsAr: [
+      { cat: "المحاسبة والفوترة", tools: "Sage, EBP, Odoo, Excel Pro", badge: "ممتاز ✓", ok: true },
+      { cat: "الإدارة والمكتبيات", tools: "Word, Facturation, PDF, Web", badge: "سريع ✓", ok: true },
+      { cat: "الديزاين والتسويق", tools: "Canva, CapCut خفيف, Retouche", badge: "مناسب خفيف", ok: false },
+      { cat: "البرمجة وتعدد المهام", tools: "VS Code, Web, App Gestion", badge: "أفضل بـ 16Go", ok: false }
+    ],
+    appsFr: [
+      { cat: "Compta & Facturation", tools: "Sage, EBP, Odoo, Excel Pro", badge: "Fluide ✓", ok: true },
+      { cat: "Bureautique & Admin", tools: "Word, Facturation, PDF, Web", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Social", tools: "Canva, CapCut léger, Retouche", badge: "Léger", ok: false },
+      { cat: "Dev & Multitâche", tools: "VS Code, Web, App Gestion", badge: "Mieux en 16Go", ok: false }
+    ],
+    tipAr: "شاشة 15.6\" ولوحة الأرقام كتخليه الاختيار الأول عند المحاسبين، الصيدليات وإدارات الشركات.",
+    tipFr: "Grand écran 15.6\" + pavé numérique complet : taillé pour comptables, pharmacies et entreprises."
+  },
+  "dell-latitude-5410": {
+    level: 3,
+    tierAr: "قوي بالـ 16 Go",
+    tierFr: "Multitâche 16 Go",
+    quickAr: ["✓ 16 Go RAM للتعدد", "✓ برمجة & Office", "✓ كلافي مضيء"],
+    quickFr: ["✓ 16 Go Multitâche", "✓ Dev & Études", "✓ Rétroéclairé"],
+    appsAr: [
+      { cat: "البرمجة وتطوير الويب", tools: "VS Code, Web Dev, Java, Git, SQL", badge: "سريع ✓", ok: true },
+      { cat: "الدراسة والمحاسبة", tools: "Excel كبار, PFE, Zoom, Navigation", badge: "ممتاز ✓", ok: true },
+      { cat: "التصميم ثنائي الأبعاد", tools: "Photoshop, Canva Pro, Figma", badge: "مناسب ✓", ok: true },
+      { cat: "المونتاج والفيديو", tools: "CapCut / Filmora (1080p خفيف)", badge: "متوسط", ok: false }
+    ],
+    appsFr: [
+      { cat: "Dev Web & Code", tools: "VS Code, Web Dev, Java, Git, SQL", badge: "Fluide ✓", ok: true },
+      { cat: "Études & Compta", tools: "Gros Excel, PFE, Zoom, Web", badge: "Fluide ✓", ok: true },
+      { cat: "Design 2D", tools: "Photoshop, Canva Pro, Figma", badge: "Fluide ✓", ok: true },
+      { cat: "Montage Vidéo", tools: "CapCut / Filmora (1080p)", badge: "Moyen", ok: false }
+    ],
+    tipAr: "أفضل ثمن اقتصادي فيه ديجا 16 Go RAM ومعالج الجيل 10 داخل هيكل Dell المتين.",
+    tipFr: "Le modèle le plus accessible équipé d'origine de 16 Go DDR4 et i5 10ème Gén."
+  },
+  "lenovo-thinkpad-l13-g3": {
+    level: 2,
+    tierAr: "حديث خفيف للتنقل",
+    tierFr: "Moderne Ultra-Mobile",
+    quickAr: ["✓ جيل 12 سريع", "✓ دراسة ومكتبيات", "✓ خفيف 1.26kg"],
+    quickFr: ["✓ 12ème Gén Rapide", "✓ Études & Office", "✓ Léger 1.26 kg"],
+    appsAr: [
+      { cat: "الدراسة والبحوث", tools: "Word, PowerPoint, PDF, LaTeX, Web", badge: "سريع جداً ✓", ok: true },
+      { cat: "التسيير والتجارة", tools: "Excel, Shopify, CRM, Facturation", badge: "ممتاز ✓", ok: true },
+      { cat: "البرمجة الخفيفة", tools: "VS Code, Python, Web HTML/CSS", badge: "مناسب ✓", ok: true },
+      { cat: "الديزاين والمونتاج", tools: "Canva Pro, Photoshop خفيف", badge: "خفيف فقط", ok: false }
+    ],
+    appsFr: [
+      { cat: "Études & PFE", tools: "Word, PowerPoint, PDF, LaTeX, Web", badge: "Très fluide ✓", ok: true },
+      { cat: "Commerce & Gestion", tools: "Excel, Shopify, CRM, Facturation", badge: "Fluide ✓", ok: true },
+      { cat: "Code Léger", tools: "VS Code, Python, Web HTML/CSS", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Vidéo", tools: "Canva Pro, Photoshop léger", badge: "Léger", ok: false }
+    ],
+    tipAr: "معالج الجيل 12 الحديث خفيف الوزن وموفر للبطارية؛ عملي بزاف للطلبة والتجارة الإلكترونية.",
+    tipFr: "Core i3 12ème Gén ultra-réactif et léger (1,26 kg) pour cours, bureautique et e-commerce."
+  },
+  "dell-latitude-5590": {
+    level: 2,
+    tierAr: "اقتصادي عملي",
+    tierFr: "Économique Polyvalent",
+    quickAr: ["✓ شاشة 15.6\" FHD", "✓ أوفيس ومحاسبة", "✓ خيار 16 Go RAM"],
+    quickFr: ["✓ Écran 15.6\" FHD", "✓ Office & Compta", "✓ Option 16 Go"],
+    appsAr: [
+      { cat: "المكتبيات والمحاسبة", tools: "Word, Excel, Sage, Facturation", badge: "ممتاز ✓", ok: true },
+      { cat: "الدراسة والإنترنت", tools: "Meet, Zoom, Plateformes Cours", badge: "سريع ✓", ok: true },
+      { cat: "الديزاين والتواصل", tools: "Canva, CapCut خفيف", badge: "مناسب خفيف", ok: false },
+      { cat: "البرمجة الخفيفة", tools: "VS Code, XAMPP, Python", badge: "أفضل بـ 16Go", ok: false }
+    ],
+    appsFr: [
+      { cat: "Bureautique & Compta", tools: "Word, Excel, Sage, Facturation", badge: "Fluide ✓", ok: true },
+      { cat: "Cours & Navigation", tools: "Meet, Zoom, E-learning, PDF", badge: "Fluide ✓", ok: true },
+      { cat: "Design & Social", tools: "Canva, CapCut léger", badge: "Léger", ok: false },
+      { cat: "Code Débutant", tools: "VS Code, XAMPP, Python", badge: "Mieux en 16Go", ok: false }
+    ],
+    tipAr: "ثمن مناسب (2,300 DH) بشاشة كبيرة 15.6\" وكلافي مضيء مع إمكانية زيادة الرام لـ 16 Go.",
+    tipFr: "Grand écran 15.6\" FHD rétroéclairé à prix doux (2 300 DH) et évolutif à 16 Go RAM."
+  },
+  "hp-probook-650-g2": {
+    level: 1,
+    tierAr: "مكتبي واقتصادي",
+    tierFr: "Bureautique Essentiel",
+    quickAr: ["✓ كلافي الأرقام", "✓ أوفيس ومحاسبة", "✓ بـ 2,000 DH فقط"],
+    quickFr: ["✓ Pavé Numérique", "✓ Excel & Caisse", "✓ Budget 2 000 DH"],
+    appsAr: [
+      { cat: "الكاشير والمحاسبة", tools: "Excel, Logiciels Caisse, Sage, Word", badge: "ممتاز ✓", ok: true },
+      { cat: "الإدارة والإنترنت", tools: "Web, CNSS/Impôts, PDF, Factures", badge: "سريع ✓", ok: true },
+      { cat: "الدراسة والاجتماعات", tools: "YouTube, Zoom, Google Docs", badge: "ممتاز ✓", ok: true },
+      { cat: "التصميم والمونتاج", tools: "Canva Web خفيف جداً", badge: "للمكتبيات فقط", ok: false }
+    ],
+    appsFr: [
+      { cat: "Caisse & Compta", tools: "Excel, Logiciels Caisse, Sage, Word", badge: "Fluide ✓", ok: true },
+      { cat: "Admin & Navigation", tools: "Web, Portails Pro, PDF, Factures", badge: "Fluide ✓", ok: true },
+      { cat: "Cours & Vidéo", tools: "YouTube HD, Zoom, Google Docs", badge: "Fluide ✓", ok: true },
+      { cat: "Design / Montage", tools: "Canva Web basique uniquement", badge: "Basique", ok: false }
+    ],
+    tipAr: "عملي جداً للمحلات، الكاشير، الاستقبال والمحاسبة اليومية بأقل ميزانية مضمونة (2,000 DH).",
+    tipFr: "Spécial point de vente, caisse, accueil et bureautique quotidienne à petit budget (2 000 DH)."
+  },
+  "hp-elitebook-820-g3": {
+    level: 1,
+    tierAr: "صغير وخفيف",
+    tierFr: "Compact & Essentiel",
+    quickAr: ["✓ أوفيس و PDF", "✓ دراسة وإنترنت", "✓ خفيف بـ 1,900 DH"],
+    quickFr: ["✓ Office & PDF", "✓ Études & Web", "✓ Prix Doux 1 900 DH"],
+    appsAr: [
+      { cat: "المكتبيات والبحوث", tools: "Word, PowerPoint, Excel, PDF", badge: "ممتاز ✓", ok: true },
+      { cat: "التصفح والإيميلات", tools: "Chrome, Gmail, Plateformes Études", badge: "سريع ✓", ok: true },
+      { cat: "الدراسة والفيديوهات", tools: "Zoom, Meet, Vidéos HD, Canva Web", badge: "مناسب ✓", ok: true },
+      { cat: "الألعاب والمونتاج", tools: "غير موجه للمونتاج أو الألعاب الثقيلة", badge: "مكتبي فقط", ok: false }
+    ],
+    appsFr: [
+      { cat: "Bureautique & Cours", tools: "Word, PowerPoint, Excel, PDF", badge: "Fluide ✓", ok: true },
+      { cat: "Navigation & Web", tools: "Chrome, Gmail, Plateformes Cours", badge: "Fluide ✓", ok: true },
+      { cat: "Visio & Multimédia", tools: "Zoom, Meet, Vidéos HD, Canva Web", badge: "Fluide ✓", ok: true },
+      { cat: "Création Lourde / Jeux", tools: "Non prévu pour montage ou jeux 3D", badge: "Bureautique", ok: false }
+    ],
+    tipAr: "أرخص موديل احترافي متوفر (1,900 DH)؛ حجم 12.5\" خفيف للدراسة، المكتب والتصفح اليومي.",
+    tipFr: "Format compact 12.5\" économique pour étudiants, déplacements et tâches bureautiques simples."
+  }
+};
+
+function getResolvedWorkload(prod, ramOverride = null) {
+  const base = WORKLOAD_DATA[prod.id];
+  if (!base) return null;
+  const activeRam = Number(ramOverride != null ? ramOverride : prod.baseRam);
+  const isAr = state.lang === "ar";
+  let level = base.level;
+  let tier = isAr ? base.tierAr : base.tierFr;
+  const chips = [...(isAr ? base.quickAr : base.quickFr)];
+  let apps = (isAr ? base.appsAr : base.appsFr).map((a) => ({ ...a }));
+  let tip = isAr ? base.tipAr : base.tipFr;
+
+  if (activeRam >= 32 && prod.baseRam < 32) {
+    level = Math.min(4, base.level + 1);
+    tier = isAr ? "قوي جداً (32 Go Pro)" : "Pro Intensif (32 Go)";
+    apps = apps.map((a) => ({
+      ...a,
+      ok: true,
+      badge: isAr ? "ممتاز بـ 32Go ✓" : "Fluide (32Go) ✓"
+    }));
+    tip = isAr
+      ? "🚀 مع ترقية 32 Go DDR4، كيولي وحش حقيقي فـ Docker، الآلات الافتراضية (VMs) والمشاريع الثقيلة!"
+      : "🚀 Avec l'extension 32 Go DDR4 : idéal pour Docker, VMs multiples, Android Studio et gros projets !";
+  } else if (activeRam >= 16 && prod.baseRam < 16) {
+    level = Math.min(4, base.level + 1);
+    tier = isAr ? "مرتفع (مع 16 Go RAM)" : "Avancé (16 Go RAM)";
+    apps = apps.map((a, idx) =>
+      idx >= 2
+        ? { ...a, ok: true, badge: isAr ? "سريع بـ 16Go ✓" : "Fluide (16Go) ✓" }
+        : a
+    );
+    tip = isAr
+      ? "⚡ مع اختيار 16 Go RAM، كيعطيك سلاسة كبيرة فـ VS Code، التصميم، وفتح عشرات الصفحات بلا ثقل."
+      : "⚡ Avec l'extension 16 Go RAM : multitâche intensif, VS Code et Photoshop deviennent très fluides !";
+  }
+
+  return { level, tier, chips, apps, tip };
+}
+
+function renderWorkloadHtml(prod, opts = {}) {
+  const { isModal = false, ramOverride = null } = opts;
+  const w = getResolvedWorkload(prod, ramOverride);
+  if (!w) return "";
+  const isAr = state.lang === "ar";
+  const bars = [1, 2, 3, 4]
+    .map((n) => `<span class="work-bar ${n <= w.level ? "on" : ""}"></span>`)
+    .join("");
+  const heading = isAr ? "⚡ شنو تقدر تخدم به؟" : "⚡ Usages & logiciels";
+  const toggleLabel = isAr ? "+ شنو كيخدم بالتفصيل؟" : "+ Détails logiciels compatibles";
+  const chipsHtml = w.chips.map((c) => `<span class="work-chip">${c}</span>`).join("");
+  const appsHtml = w.apps
+    .map(
+      (a) => `
+      <div class="work-app-row">
+        <div class="work-app-info">
+          <div class="work-app-cat">${a.cat}</div>
+          <div class="work-app-tools" dir="ltr">${a.tools}</div>
+        </div>
+        <span class="work-badge ${a.ok ? "ok" : "mid"}">${a.badge}</span>
+      </div>`
+    )
+    .join("");
+
+  if (isModal) {
+    return `
+      <div class="work-head">
+        <span class="work-title">${heading}</span>
+        <div class="work-tier-wrap">
+          <span class="work-tier">${w.tier}</span>
+          <div class="work-meter" aria-hidden="true">${bars}</div>
+        </div>
+      </div>
+      <div class="work-chips">${chipsHtml}</div>
+      <div class="work-details">
+        <div class="work-apps">${appsHtml}</div>
+        <div class="work-tip">${w.tip}</div>
+      </div>`;
+  }
+
+  return `
+    <div class="card-work">
+      <div class="work-head">
+        <span class="work-title">${heading}</span>
+        <div class="work-tier-wrap">
+          <span class="work-tier">${w.tier}</span>
+          <div class="work-meter" aria-hidden="true">${bars}</div>
+        </div>
+      </div>
+      <div class="work-chips">${chipsHtml}</div>
+      <button type="button" class="work-toggle" data-action="toggle-work" data-id="${prod.id}" aria-expanded="false">
+        <span>${toggleLabel}</span>
+        <span class="work-arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="work-details" hidden>
+        <div class="work-apps">${appsHtml}</div>
+        <div class="work-tip">${w.tip}</div>
+      </div>
+    </div>`;
+}
+
+function renderModalWorkload() {
+  const el = $("#modal-work-section");
+  if (!el || !state.activeModalProduct) return;
+  el.innerHTML = renderWorkloadHtml(state.activeModalProduct, {
+    isModal: true,
+    ramOverride: state.modalRam
+  });
+}
+
 function applyLanguage() {
   const t = I18N[state.lang];
   document.documentElement.lang = state.lang;
@@ -807,6 +1359,22 @@ function applyLanguage() {
   renderFaq();
   renderProducts();
   renderCart();
+
+  if (state.activeModalProduct && !$("#product-modal").hidden) {
+    const prod = state.activeModalProduct;
+    const isAr = state.lang === "ar";
+    $("#modal-tagline").textContent = isAr ? prod.taglineAr : prod.taglineFr;
+    $("#modal-specs").innerHTML = `
+      <div class="modal-spec-box"><span>${isAr ? "المعالج (CPU)" : "Processeur (CPU)"}</span><strong dir="ltr">${prod.gen}</strong></div>
+      <div class="modal-spec-box"><span>${isAr ? "كارت الشاشة (GPU)" : "Carte Graphique (GPU)"}</span><strong dir="ltr">${prod.gpu}</strong></div>
+      <div class="modal-spec-box"><span>${isAr ? "الشاشة (Écran)" : "Écran"}</span><strong dir="ltr">${prod.screen}</strong></div>
+      <div class="modal-spec-box"><span>${isAr ? "الضمان" : "Garantie"}</span><strong>${isAr ? "3 أشهر مكتوب" : "3 Mois Écrite"}</strong></div>
+      <div class="modal-spec-box"><span>${isAr ? "البطارية" : "Batterie"}</span><strong dir="ltr">${prod.battery}</strong></div>
+      <div class="modal-spec-box"><span>${isAr ? "النظام" : "Système"}</span><strong dir="ltr">Windows Pro</strong></div>
+    `;
+    renderModalOptions();
+    updateModalPrice();
+  }
 }
 
 function renderFaq() {
@@ -895,6 +1463,7 @@ function renderProducts() {
             <span class="spec-tag" dir="ltr">${formatSsdLabel(p.baseSsd)}</span>
             <span class="spec-tag" dir="ltr">${p.screen}</span>
           </div>
+          ${renderWorkloadHtml(p)}
           <div class="card-footer">
             <div class="card-price">
               <strong dir="ltr">${formatPrice(p.price)}</strong>
@@ -989,6 +1558,7 @@ function updateModalPrice() {
   const finalPrice = calcProductPrice(prod, state.modalRam, state.modalSsd);
   const ssdText = formatSsdShort(state.modalSsd);
   $("#modal-price").textContent = formatPrice(finalPrice);
+  renderModalWorkload();
   const waText =
     state.lang === "ar"
       ? `السلام عليكم Electro Sasa، بغيت نطلب: ${prod.name} (${state.modalRam} Go RAM / ${ssdText}) بثمن ${formatPrice(finalPrice)}.`
@@ -1159,6 +1729,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.closest("a")) return;
     const btn = e.target.closest("button");
     if (!btn) {
+      if (e.target.closest(".card-work")) return;
       const card = e.target.closest(".product-card");
       if (card) openProductModal(card.dataset.id);
       return;
@@ -1166,6 +1737,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = btn.dataset.id;
     const prod = PRODUCTS.find((p) => p.id === id);
     if (!prod) return;
+    if (btn.dataset.action === "toggle-work") {
+      const workCard = btn.closest(".card-work");
+      const details = workCard && workCard.querySelector(".work-details");
+      if (!details) return;
+      const willOpen = details.hidden;
+      details.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", String(willOpen));
+      const labelSpan = btn.querySelector("span:first-child");
+      const arrowSpan = btn.querySelector(".work-arrow");
+      if (labelSpan) {
+        labelSpan.textContent = willOpen
+          ? state.lang === "ar"
+            ? "− إخفاء التفاصيل"
+            : "− Masquer les détails"
+          : state.lang === "ar"
+          ? "+ شنو كيخدم بالتفصيل؟"
+          : "+ Détails logiciels compatibles";
+      }
+      if (arrowSpan) arrowSpan.textContent = willOpen ? "▴" : "▾";
+      return;
+    }
     if (btn.dataset.action === "detail") openProductModal(id);
     if (btn.dataset.action === "add") addToCart(prod, prod.baseRam, prod.baseSsd);
   });
