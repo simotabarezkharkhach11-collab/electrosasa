@@ -10,6 +10,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP EliteBook 840 G8 (i7 11ème)",
     gen: "i7-1185G7 vPro (11ème Gén)",
+    gpu: "Intel Iris Xe",
     baseRam: 16,
     baseSsd: 512,
     ramType: "DDR4",
@@ -21,8 +22,8 @@ const PRODUCTS = [
     image: "assets/stock-20-hp-840-g8-i7.jpg",
     badgeAr: "الأكثر قوة • Core i7",
     badgeFr: "Haute Gamme • Core i7",
-    taglineAr: "معالج i7 الجيل 11 مع 512 Go SSD NVMe وصوت Bang & Olufsen الاحترافي.",
-    taglineFr: "Core i7 11ème Gén vPro, 16 Go RAM et 512 Go PCIe NVMe en aluminium CNC.",
+    taglineAr: "معالج i7 الجيل 11 مع كارت Intel Iris Xe و 512 Go SSD NVMe.",
+    taglineFr: "Core i7 11ème Gén vPro, Intel Iris Xe, 16 Go RAM et 512 Go NVMe.",
     usages: ["dev", "design", "business"],
     score: 99
   },
@@ -31,6 +32,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP EliteBook 8 G1a (Modèle 2025)",
     gen: "Ryzen AI 5 PRO 340 (6C/12T)",
+    gpu: "AMD Radeon 840M",
     baseRam: 16,
     baseSsd: 256,
     ramType: "DDR5",
@@ -42,7 +44,7 @@ const PRODUCTS = [
     image: "assets/stock-05-hp-8g1a.jpg",
     badgeAr: "موديل 2025 • جيل الذكاء الاصطناعي",
     badgeFr: "Modèle 2025 • Ryzen AI",
-    taglineAr: "جديد 2025 بمعالج AMD Ryzen AI 5 PRO ورام DDR5 وحالة جديدة بالكامل.",
+    taglineAr: "جديد 2025 بمعالج AMD Ryzen AI 5 PRO وكارت Radeon 840M ورام DDR5.",
     taglineFr: "PC nouvelle génération IA 2025 avec 16 Go DDR5 et Radeon 840M.",
     usages: ["dev", "design", "business"],
     score: 98
@@ -52,6 +54,7 @@ const PRODUCTS = [
     brand: "Dell",
     name: "Dell Pro 14 (Core Ultra 7 IA)",
     gen: "Core Ultra 7 265U (12 Coeurs)",
+    gpu: "Intel Graphics + AI Boost",
     baseRam: 16,
     baseSsd: 512,
     ramType: "DDR5",
@@ -73,6 +76,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP EliteBook x360 1040 G8 Tactile",
     gen: "i5-1145G7 vPro (11ème Gén)",
+    gpu: "Intel Iris Xe",
     baseRam: 16,
     baseSsd: 256,
     ramType: "LPDDR4x",
@@ -84,7 +88,7 @@ const PRODUCTS = [
     image: "assets/stock-16-hp-x360-1040-g8.jpg",
     badgeAr: "شاشة تاكتيل 360° 🔄",
     badgeFr: "Convertible Tactile 360° 🔄",
-    taglineAr: "يتقلب 360 درجة على شكل طابليت بشاشة تاكتيل وهيكل ألومنيوم فخم.",
+    taglineAr: "يتقلب 360 درجة على شكل طابليت بشاشة تاكتيل وكارت Intel Iris Xe.",
     taglineFr: "Convertible tablette tactile IPS 400 nits avec Intel Iris Xe et Wi-Fi 6.",
     usages: ["business", "design", "study"],
     score: 96
@@ -93,7 +97,8 @@ const PRODUCTS = [
     id: "acer-aspire-7-gtx1650",
     brand: "Acer",
     name: "Acer Aspire 7 Gaming (GTX 1650)",
-    gen: "Ryzen 7 3750H + GTX 1650 4Go",
+    gen: "Ryzen 7 3750H (4C/8T)",
+    gpu: "NVIDIA GTX 1650 4Go + Vega 10",
     baseRam: 16,
     baseSsd: 256,
     ramType: "DDR4",
@@ -118,6 +123,7 @@ const PRODUCTS = [
     brand: "ASUS",
     name: "ASUS VivoBook 15 X1504VAPF",
     gen: "Intel Core 5 120U (10 Coeurs)",
+    gpu: "Intel Graphics",
     baseRam: 16,
     baseSsd: 512,
     ramType: "DDR4",
@@ -139,6 +145,7 @@ const PRODUCTS = [
     brand: "Dell",
     name: "Dell Latitude 3540 (i5 13ème)",
     gen: "i5-1335U (13ème • 10 Coeurs)",
+    gpu: "Intel Iris Xe / UHD",
     baseRam: 16,
     baseSsd: 512,
     ramType: "DDR4",
@@ -160,6 +167,7 @@ const PRODUCTS = [
     brand: "Dell",
     name: "Dell Latitude 3540 (i5 12ème)",
     gen: "i5-1235U (12ème • 10 Coeurs)",
+    gpu: "Intel Iris Xe",
     baseRam: 16,
     baseSsd: 512,
     ramType: "DDR4",
@@ -171,7 +179,7 @@ const PRODUCTS = [
     image: "assets/stock-06-dell-3540-i5-12.jpg",
     badgeAr: "الجيل 12 • Wi-Fi 6E",
     badgeFr: "12ème Gén • 512 Go NVMe",
-    taglineAr: "الجيل الثاني عشر بـ 10 أنوية وشاشة IPS واسعة 15.6\" ورام 16 Go.",
+    taglineAr: "الجيل الثاني عشر بـ 10 أنوية وشاشة IPS واسعة 15.6\" وكارت Intel Iris Xe.",
     taglineFr: "Core i5-1235U 10 coeurs, 16 Go DDR4, 512 Go SSD M.2 NVMe et Iris Xe.",
     usages: ["business", "dev", "study"],
     score: 92
@@ -181,6 +189,7 @@ const PRODUCTS = [
     brand: "Acer",
     name: "Acer Aspire Lite 15 (Ryzen 7)",
     gen: "Ryzen 7 5825U (8 Coeurs/16T)",
+    gpu: "AMD Radeon Graphics",
     baseRam: 16,
     baseSsd: "SSD NVMe",
     ramType: "DDR4",
@@ -202,6 +211,7 @@ const PRODUCTS = [
     brand: "Lenovo",
     name: "Lenovo ThinkPad T14s Tactile",
     gen: "i7 10ème vPro (4.90 GHz)",
+    gpu: "Intel UHD Graphics",
     baseRam: 16,
     baseSsd: 256,
     ramType: "DDR4",
@@ -222,7 +232,8 @@ const PRODUCTS = [
     id: "hp-840-g8-i5",
     brand: "HP",
     name: "HP EliteBook 840 G8 (i5 11ème)",
-    gen: "i5 11ème Gén vPro (Iris Xe)",
+    gen: "i5 11ème Gén vPro (4.40 GHz)",
+    gpu: "Intel Iris Xe",
     baseRam: 16,
     baseSsd: 256,
     ramType: "DDR4",
@@ -249,7 +260,8 @@ const PRODUCTS = [
     id: "dell-vostro-3500-mx350",
     brand: "Dell",
     name: "Dell Vostro 3500 (MX350)",
-    gen: "i5-1135G7 + NVIDIA MX350",
+    gen: "i5-1135G7 (11ème Gén)",
+    gpu: "NVIDIA MX350 + Iris Xe",
     baseRam: 16,
     baseSsd: 256,
     ramType: "DDR4",
@@ -271,6 +283,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP EliteBook 830 G7 (AZERTY)",
     gen: "i5-10310U (10ème Gén)",
+    gpu: "Intel UHD Graphics",
     baseRam: 16,
     baseSsd: 256,
     ramType: "DDR4",
@@ -292,6 +305,7 @@ const PRODUCTS = [
     brand: "Lenovo",
     name: "Lenovo IdeaPad 3 (Ryzen 5)",
     gen: "Ryzen 5 5500U (6C/12T)",
+    gpu: "AMD Radeon Graphics",
     baseRam: 16,
     baseSsd: 512,
     ramType: "DDR4",
@@ -313,6 +327,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP EliteBook 840 G7",
     gen: "i5-10310U (10ème Gén)",
+    gpu: "Intel UHD Graphics",
     baseRam: 8,
     baseSsd: 256,
     ramType: "DDR4",
@@ -337,6 +352,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP ProBook 450 G7 (15.6\")",
     gen: "i5-10210U (10ème Gén)",
+    gpu: "Intel UHD Graphics",
     baseRam: 8,
     baseSsd: 256,
     ramType: "DDR4",
@@ -361,6 +377,7 @@ const PRODUCTS = [
     brand: "Dell",
     name: "Dell Latitude 5410 (16 Go)",
     gen: "i5 10ème Gén (8 CPUs)",
+    gpu: "Intel UHD Graphics",
     baseRam: 16,
     baseSsd: 256,
     ramType: "DDR4",
@@ -382,6 +399,7 @@ const PRODUCTS = [
     brand: "Lenovo",
     name: "Lenovo ThinkPad L13 Gen 3",
     gen: "Core i3 12ème Génération",
+    gpu: "Intel UHD Graphics",
     baseRam: 8,
     baseSsd: 128,
     ramType: "DDR4",
@@ -403,6 +421,7 @@ const PRODUCTS = [
     brand: "Dell",
     name: "Dell Latitude 5590 (15.6\")",
     gen: "i5-8350U (8ème • 8 CPUs)",
+    gpu: "Intel UHD Graphics 620",
     baseRam: 8,
     baseSsd: 256,
     ramType: "DDR4",
@@ -427,6 +446,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP ProBook 650 G2",
     gen: "i5 6ème (Option 7ème +100 DH)",
+    gpu: "Intel HD Graphics 520",
     baseRam: 8,
     baseSsd: 256,
     ramType: "DDR4",
@@ -448,6 +468,7 @@ const PRODUCTS = [
     brand: "HP",
     name: "HP EliteBook 820 G3 Compact",
     gen: "i5 6ème Génération (3.0 GHz)",
+    gpu: "Intel HD Graphics 520",
     baseRam: 8,
     baseSsd: 256,
     ramType: "DDR4",
@@ -486,8 +507,8 @@ const I18N = {
     metric_ship: "توصيل لـ 40+ مدينة",
     hero_card_label: "الأكثر طلباً هاد الأسبوع",
     hero_card_btn: "شوف العرض",
-    trust_1_t: "ضمان مكتوب وحقيقي",
-    trust_1_d: "ثقة وأمان كامل على جميع الحواسيب والعتاد الداخلي.",
+    trust_1_t: "ضمان مكتوب 3 أشهر",
+    trust_1_d: "ضمان حقيقي لمدة 3 أشهر على اللوحة الأم، المعالج، الرام و SSD.",
     trust_2_t: "توصيل سريع 24h/48h",
     trust_2_d: "شحن سريع وآمن لباب دارك بالدار البيضاء وكل مدن المغرب.",
     trust_3_t: "توصيل لجميع المدن 🇲🇦",
@@ -504,7 +525,7 @@ const I18N = {
     catalog_title: "الحواسيب المتوفرة حالياً",
     catalog_subtitle: "جميع الأجهزة مستوردة، نظيفة، ومفحوصة قطعة بقطعة مع إمكانية تطوير RAM أو SSD.",
     filter_all: "الكل",
-    search_ph: "ابحث بالموديل (مثال: EliteBook، Latitude، i5، 16 Go)...",
+    search_ph: "ابحث بالموديل أو كارت الشاشة (مثال: EliteBook، GTX، 16 Go)...",
     sort_featured: "الأكثر مبيعاً",
     sort_asc: "الثمن: من الأرخص",
     sort_desc: "الثمن: من الأعلى",
@@ -522,7 +543,7 @@ const I18N = {
     comp_g1: "هيكل ألومنيوم أو كاربون فايبر صلب ومقاوم للاستعمال اليومي",
     comp_g2: "16 Go RAM وقرص SSD NVMe فائق السرعة",
     comp_g3: "معالجات احترافية Intel Core i5/i7 أو Ryzen Pro",
-    comp_g4: "شاشة FHD IPS مريحة للعين + فحص تقني شامل وضمان حقيقي",
+    comp_g4: "شاشة FHD IPS مريحة للعين + فحص تقني شامل وضمان 3 أشهر",
     process_title: "كيفاش كيتباع ويوصل لك البيسي بأمان؟",
     process_subtitle: "عملية بسيطة وشفافة من الفحص حتى التسليم في مدينتك.",
     step1_t: "فحص تقني شامل +12 نقطة",
@@ -530,7 +551,7 @@ const I18N = {
     step2_t: "فيديو مباشر للجهاز قبل الإرسال",
     step2_d: "كنصورو لك الحاسوب اللي غيتسيفط لك بالضبط مع المواصفات والحالة الخارجية فـ واتساب باش تكون مطمئن.",
     step3_t: "توصيل سريع 24h/48h لباب دارك",
-    step3_d: "تسليم فوري داخل الدار البيضاء أو إرسال سريع فـ 24h/48h لجميع المدن المغربية مع الضمان المكتوب والشاحن الأصلي.",
+    step3_d: "تسليم فوري داخل الدار البيضاء أو إرسال سريع فـ 24h/48h لجميع المدن المغربية مع ضمان 3 أشهر والشاحن الأصلي.",
     faq_title: "الأسئلة اللي كيطرحوها الزبناء ديالنا",
     cta_b_title: "تقلب على موديل معيّن أو خاصك نصيحة حسب الميزانية؟",
     cta_b_desc: "صيفط لينا ميساج فـ واتساب وقولينا مجال خدمتك، نرشحو لك أفضل جهاز واجد فالمخزون دابا.",
@@ -545,7 +566,7 @@ const I18N = {
     opt_ram_label: "سعة الذاكرة (RAM):",
     opt_ssd_label: "سعة التخزين (SSD NVMe):",
     price_label: "الثمن الإجمالي:",
-    warranty_badge: "✓ ضمان حقيقي + شاحن أصلي",
+    warranty_badge: "✓ ضمان 3 أشهر + شاحن أصلي",
     add_to_cart: "أضف للسلة",
     order_now_wa: "اطلب مباشرة فـ واتساب",
     drawer_title: "سلة الطلبات",
@@ -558,7 +579,7 @@ const I18N = {
     card_details: "التفاصيل",
     card_add: "أضف للسلة",
     card_wa_cta: "اطلب هاد الجهاز فـ واتساب",
-    card_in_stock: "متوفر الآن • ضمان حقيقي",
+    card_in_stock: "متوفر الآن • ضمان 3 أشهر",
     cart_empty: "السلة خاوية حالياً. اختار الحاسوب اللي عجبك وأضفو للسلة!",
     toast_added: "تضاف الحاسوب للسلة بنجاح ✓",
     toast_copied: "تنسخ الطلب! تقدر تلصقو فـ واتساب ✓",
@@ -569,8 +590,8 @@ const I18N = {
         a: "مرحبا بك عندنا فـ الدار البيضاء: شارع أنوال، زنقة ليرميتاج (Avenue Anoual, Rue l'Hermitage). وبالنسبة لباقي المدن المغربية، التوصيل السريع كيوصل فـ 24h/48h مع الضمان والشاحن الأصلي."
       },
       {
-        q: "شنو كيشمل الضمان ديال Electro Sasa؟",
-        a: "كنعطيو ضمان حقيقي مكتوب ضد أي عطل تقني في اللوحة الأم، المعالج، الرام، أو القرص الصلب SSD باش تخدم وانت مرتاح البال."
+        q: "شنو كيشمل الضمان ديال Electro Sasa وشحال مدته؟",
+        a: "كنعطيو ضمان حقيقي لمدة 3 أشهر مكتوب ضد أي عطل تقني في اللوحة الأم، المعالج، الرام، أو القرص الصلب SSD باش تخدم وانت مرتاح البال."
       },
       {
         q: "واش الحواسيب مستوردة فعلاً وكتجي بالشاحن الأصلي؟",
@@ -607,8 +628,8 @@ const I18N = {
     metric_ship: "Livraison 40+ villes",
     hero_card_label: "Populaire cette semaine",
     hero_card_btn: "Voir l'offre",
-    trust_1_t: "Garantie Écrite Réelle",
-    trust_1_d: "Sérénité totale sur la carte mère, le CPU, la RAM et le SSD.",
+    trust_1_t: "Garantie Écrite 3 Mois",
+    trust_1_d: "Garantie réelle de 3 mois sur carte mère, CPU, RAM et SSD.",
     trust_2_t: "Livraison Rapide 24h/48h",
     trust_2_d: "Expédition express à Casablanca et partout au Maroc en 24h/48h.",
     trust_3_t: "Livraison Partout au Maroc 🇲🇦",
@@ -625,7 +646,7 @@ const I18N = {
     catalog_title: "Notre Stock Disponible",
     catalog_subtitle: "PC professionnels importés, propres et testés avec possibilité d'extension RAM / SSD.",
     filter_all: "Tous",
-    search_ph: "Rechercher (ex: EliteBook, Latitude, i5, 16 Go)...",
+    search_ph: "Rechercher (ex: EliteBook, GTX, i5, 16 Go)...",
     sort_featured: "Populaires",
     sort_asc: "Prix croissant",
     sort_desc: "Prix décroissant",
@@ -643,7 +664,7 @@ const I18N = {
     comp_g1: "Châssis aluminium ou fibre de carbone conçu pour durer",
     comp_g2: "16 Go RAM et SSD NVMe ultra rapide",
     comp_g3: "Processeurs Intel Core i5/i7 ou Ryzen Pro performants",
-    comp_g4: "Écran FHD IPS + contrôle complet 12 points & garantie écrite",
+    comp_g4: "Écran FHD IPS + contrôle 12 points & garantie 3 mois",
     process_title: "Comment se déroule votre commande en toute confiance ?",
     process_subtitle: "Un processus transparent du laboratoire jusqu'à votre porte.",
     step1_t: "Contrôle Technique +12 Points",
@@ -651,7 +672,7 @@ const I18N = {
     step2_t: "Vidéo Réelle Avant Expédition",
     step2_d: "Nous vous envoyons une vidéo du PC exact sur WhatsApp avec ses caractéristiques avant envoi.",
     step3_t: "Livraison Express 24h/48h",
-    step3_d: "Livraison rapide à Casablanca et expédition 24h/48h partout au Maroc avec chargeur original et garantie.",
+    step3_d: "Livraison rapide à Casablanca et expédition 24h/48h partout au Maroc avec chargeur original et garantie 3 mois.",
     faq_title: "Questions Fréquentes",
     cta_b_title: "Vous cherchez un modèle précis ou un conseil selon votre budget ?",
     cta_b_desc: "Écrivez-nous sur WhatsApp avec votre besoin et recevez nos meilleures propositions du jour.",
@@ -666,7 +687,7 @@ const I18N = {
     opt_ram_label: "Mémoire (RAM) :",
     opt_ssd_label: "Stockage (SSD NVMe) :",
     price_label: "Prix Total :",
-    warranty_badge: "✓ Garantie Écrite + Chargeur Original",
+    warranty_badge: "✓ Garantie 3 Mois + Chargeur Original",
     add_to_cart: "Ajouter au panier",
     order_now_wa: "Commander sur WhatsApp",
     drawer_title: "Votre Panier",
@@ -679,7 +700,7 @@ const I18N = {
     card_details: "Configurer",
     card_add: "Ajouter",
     card_wa_cta: "Commander sur WhatsApp",
-    card_in_stock: "En stock • Garanti",
+    card_in_stock: "En stock • Garantie 3 mois",
     cart_empty: "Votre panier est vide. Sélectionnez un PC pour commander !",
     toast_added: "PC ajouté au panier ✓",
     toast_copied: "Commande copiée ! Collez-la sur WhatsApp ✓",
@@ -690,8 +711,8 @@ const I18N = {
         a: "Nous sommes situés à Casablanca : Avenue Anoual, Rue l'Hermitage. Nous livrons rapidement à Casablanca et en 24h/48h dans toutes les villes du Maroc."
       },
       {
-        q: "Que couvre la garantie Electro Sasa ?",
-        a: "Chaque ordinateur inclut une garantie écrite couvrant le bon fonctionnement matériel (carte mère, CPU, RAM, SSD)."
+        q: "Que couvre et combien dure la garantie Electro Sasa ?",
+        a: "Chaque ordinateur inclut une garantie écrite de 3 mois couvrant le bon fonctionnement matériel (carte mère, CPU, RAM, SSD)."
       },
       {
         q: "Le chargeur original est-il inclus ?",
@@ -821,7 +842,7 @@ function getFilteredProducts() {
     if (state.brand !== "all" && p.brand !== state.brand) return false;
     if (state.usage && !p.usages.includes(state.usage)) return false;
     if (q) {
-      const hay = `${p.name} ${p.brand} ${p.gen} ${p.baseRam} ${p.baseSsd} ${p.screen}`.toLowerCase();
+      const hay = `${p.name} ${p.brand} ${p.gen} ${p.gpu || ""} ${p.baseRam} ${p.baseSsd} ${p.screen}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -853,8 +874,8 @@ function renderProducts() {
       const ssdText = formatSsdShort(p.baseSsd);
       const waMsg =
         state.lang === "ar"
-          ? `السلام عليكم Electro Sasa، بغيت نستفسر/نطلب هاد الحاسوب: ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${ssdText}) بثمن ${formatPrice(p.price)}`
-          : `Bonjour Electro Sasa, je suis intéressé(e) par : ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${ssdText}) à ${formatPrice(p.price)}`;
+          ? `السلام عليكم Electro Sasa، بغيت نستفسر/نطلب هاد الحاسوب: ${p.name} (${p.gen} / ${p.gpu} / ${p.baseRam} Go RAM / ${ssdText}) بثمن ${formatPrice(p.price)} مع ضمان 3 أشهر`
+          : `Bonjour Electro Sasa, je suis intéressé(e) par : ${p.name} (${p.gen} / ${p.gpu} / ${p.baseRam} Go RAM / ${ssdText}) à ${formatPrice(p.price)} (Garantie 3 mois)`;
       const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
       return `
       <article class="product-card" data-id="${p.id}">
@@ -869,6 +890,7 @@ function renderProducts() {
           <h3 class="card-title">${p.name}</h3>
           <div class="card-specs">
             <span class="spec-tag" dir="ltr">${p.gen}</span>
+            <span class="spec-tag" dir="ltr">GPU: ${p.gpu}</span>
             <span class="spec-tag" dir="ltr">${p.baseRam} Go ${p.ramType || "RAM"}</span>
             <span class="spec-tag" dir="ltr">${formatSsdLabel(p.baseSsd)}</span>
             <span class="spec-tag" dir="ltr">${p.screen}</span>
@@ -907,11 +929,14 @@ function openProductModal(id) {
   $("#modal-title").textContent = prod.name;
   $("#modal-tagline").textContent = state.lang === "ar" ? prod.taglineAr : prod.taglineFr;
 
+  const isAr = state.lang === "ar";
   $("#modal-specs").innerHTML = `
-    <div class="modal-spec-box"><span>CPU</span><strong dir="ltr">${prod.gen}</strong></div>
-    <div class="modal-spec-box"><span>Écran</span><strong dir="ltr">${prod.screen}</strong></div>
-    <div class="modal-spec-box"><span>Batterie</span><strong dir="ltr">${prod.battery}</strong></div>
-    <div class="modal-spec-box"><span>Système</span><strong dir="ltr">Windows Pro</strong></div>
+    <div class="modal-spec-box"><span>${isAr ? "المعالج (CPU)" : "Processeur (CPU)"}</span><strong dir="ltr">${prod.gen}</strong></div>
+    <div class="modal-spec-box"><span>${isAr ? "كارت الشاشة (GPU)" : "Carte Graphique (GPU)"}</span><strong dir="ltr">${prod.gpu}</strong></div>
+    <div class="modal-spec-box"><span>${isAr ? "الشاشة (Écran)" : "Écran"}</span><strong dir="ltr">${prod.screen}</strong></div>
+    <div class="modal-spec-box"><span>${isAr ? "الضمان" : "Garantie"}</span><strong>${isAr ? "3 أشهر مكتوب" : "3 Mois Écrite"}</strong></div>
+    <div class="modal-spec-box"><span>${isAr ? "البطارية" : "Batterie"}</span><strong dir="ltr">${prod.battery}</strong></div>
+    <div class="modal-spec-box"><span>${isAr ? "النظام" : "Système"}</span><strong dir="ltr">Windows Pro</strong></div>
   `;
 
   renderModalOptions();
