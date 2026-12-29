@@ -117,14 +117,14 @@ const PRODUCTS = [
 
 const I18N = {
   ar: {
-    strip_delivery: "📍 الدار البيضاء • التوصيل لجميع المدن المغربية مع التجربة قبل الدفع 🇲🇦",
-    brand_city: "الدار البيضاء • المغرب",
+    strip_delivery: "📍 الدار البيضاء (شارع أنوال، زنقة ليرميتاج) • التوصيل لجميع المدن المغربية 🇲🇦",
+    brand_city: "شارع أنوال • الدار البيضاء",
     nav_catalog: "الحواسيب المتوفرة",
     nav_inspection: "الفحص والضمان",
     nav_comparison: "علاش مستعمل برو؟",
     nav_faq: "الأسئلة الشائعة",
     cart_btn: "السلة",
-    hero_kicker: "متجر متخصص في الحواسيب المهنية المستوردة • الدار البيضاء",
+    hero_kicker: "متجر متخصص في الحواسيب المهنية المستوردة • شارع أنوال، الدار البيضاء",
     hero_title: "حواسيب مستوردة برو، مفحوصة 100% وبضمان حقيقي.",
     hero_subtitle: "عوض ما تضيع فلوسك فـ بيسي جديد اقتصادي بمواصفات ضعيفة، اختار جودة الشركات العالمية (ThinkPad، EliteBook، Latitude) بأداء مضاعف، ثمن معقول، وتجربة كاملة قبل الدفع.",
     hero_cta_browse: "تصفح الحواسيب المتوفرة",
@@ -187,7 +187,8 @@ const I18N = {
     footer_desc: "جودة مهنية، فحص تقني حقيقي، وأثمنة معقولة للحواسيب المحمولة المستوردة مع التوصيل لجميع مدن المملكة.",
     footer_links_t: "روابط سريعة",
     footer_contact_t: "التواصل والطلبات",
-    footer_loc: "الدار البيضاء — توصيل لجميع المدن 🇲🇦",
+    footer_address: "📍 شارع أنوال، زنقة ليرميتاج (Avenue Anoual, Rue l'Hermitage) — الدار البيضاء",
+    footer_loc: "🚚 التوصيل لجميع المدن المغربية 🇲🇦",
     footer_hours: "الإثنين – السبت: 10:00 – 20:30",
     footer_copy: "© 2026 Electro Sasa — جميع الحقوق محفوظة",
     opt_ram_label: "سعة الذاكرة (RAM):",
@@ -205,6 +206,7 @@ const I18N = {
     copy_order_btn: "نسخ نص الطلب",
     card_details: "التفاصيل",
     card_add: "أضف للسلة",
+    card_wa_cta: "اطلب هاد الجهاز فـ واتساب",
     card_in_stock: "متوفر الآن • ضمان حقيقي",
     cart_empty: "السلة خاوية حالياً. اختار الحاسوب اللي عجبك وأضفو للسلة!",
     toast_added: "تضاف الحاسوب للسلة بنجاح ✓",
@@ -212,8 +214,8 @@ const I18N = {
     toast_empty_cart: "السلة خاوية! أضف جهاز أولاً.",
     faqs: [
       {
-        q: "واش نقدر نجرب الحاسوب مزيان قبل ما نخلص؟",
-        a: "أكيد! فـ الدار البيضاء أو عند التوصيل لباقي المدن، عندك الحق تفتح وتجرب الجهاز، تأكد من المواصفات والشاشة والبطارية قبل الدفع."
+        q: "فين كاين المحل ديالكم، وواش نقدر نجرب الحاسوب قبل ما نخلص؟",
+        a: "مرحبا بك عندنا فـ الدار البيضاء: شارع أنوال، زنقة ليرميتاج (Avenue Anoual, Rue l'Hermitage). وعند التوصيل لباقي المدن المغربية، عندك الحق تقلّب وتجرب الجهاز وتتأكد من المواصفات قبل الدفع."
       },
       {
         q: "شنو كيشمل الضمان ديال Electro Sasa؟",
@@ -236,14 +238,14 @@ const I18N = {
     }
   },
   fr: {
-    strip_delivery: "📍 Casablanca • Livraison partout au Maroc avec test avant paiement 🇲🇦",
-    brand_city: "Casablanca • Maroc",
+    strip_delivery: "📍 Casablanca (Av. Anoual, Rue l'Hermitage) • Livraison partout au Maroc 🇲🇦",
+    brand_city: "Av. Anoual • Casablanca",
     nav_catalog: "Catalogue PC",
     nav_inspection: "Test & Garantie",
     nav_comparison: "Pourquoi Pro ?",
     nav_faq: "FAQ",
     cart_btn: "Panier",
-    hero_kicker: "Boutique spécialisée PC Pro Importés • Casablanca",
+    hero_kicker: "Boutique PC Pro Importés • Av. Anoual, Rue l'Hermitage, Casablanca",
     hero_title: "PCs Pro Importés, Testés à 100% & Garantis au Maroc.",
     hero_subtitle: "Au lieu d'acheter du neuf entrée de gamme en plastique à performances limitées, profitez de gammes professionnelles (ThinkPad, EliteBook, Latitude) plus puissantes, moins chères et vérifiées avant paiement.",
     hero_cta_browse: "Voir les PC disponibles",
@@ -306,7 +308,8 @@ const I18N = {
     footer_desc: "Qualité professionnelle, contrôle technique rigoureux et prix justes sur les laptops importés au Maroc.",
     footer_links_t: "Liens Rapides",
     footer_contact_t: "Contact & Commandes",
-    footer_loc: "Casablanca — Livraison toutes villes 🇲🇦",
+    footer_address: "📍 Avenue Anoual, Rue l'Hermitage — Casablanca, Maroc",
+    footer_loc: "🚚 Livraison dans toutes les villes du Maroc 🇲🇦",
     footer_hours: "Lundi – Samedi : 10h00 – 20h30",
     footer_copy: "© 2026 Electro Sasa — Tous droits réservés",
     opt_ram_label: "Mémoire (RAM) :",
@@ -324,6 +327,7 @@ const I18N = {
     copy_order_btn: "Copier la commande",
     card_details: "Configurer",
     card_add: "Ajouter",
+    card_wa_cta: "Commander sur WhatsApp",
     card_in_stock: "En stock • Garanti",
     cart_empty: "Votre panier est vide. Sélectionnez un PC pour commander !",
     toast_added: "PC ajouté au panier ✓",
@@ -331,8 +335,8 @@ const I18N = {
     toast_empty_cart: "Votre panier est vide !",
     faqs: [
       {
-        q: "Puis-je tester le PC avant de payer ?",
-        a: "Oui ! À Casablanca comme lors de la livraison, vous vérifiez l'état, les specs, l'écran et le chargeur avant paiement."
+        q: "Où se trouve votre boutique et puis-je tester le PC avant de payer ?",
+        a: "Nous sommes situés à Casablanca : Avenue Anoual, Rue l'Hermitage. Sur place comme lors de la livraison dans toutes les villes du Maroc, vous vérifiez l'état et les performances avant paiement."
       },
       {
         q: "Que couvre la garantie Electro Sasa ?",
@@ -490,6 +494,11 @@ function renderProducts() {
   grid.innerHTML = list
     .map((p) => {
       const badge = state.lang === "ar" ? p.badgeAr : p.badgeFr;
+      const waMsg =
+        state.lang === "ar"
+          ? `السلام عليكم Electro Sasa، بغيت نستفسر/نطلب هاد الحاسوب: ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${p.baseSsd} Go SSD) بثمن ${formatPrice(p.price)}`
+          : `Bonjour Electro Sasa, je suis intéressé(e) par : ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${p.baseSsd} Go SSD) à ${formatPrice(p.price)}`;
+      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
       return `
       <article class="product-card" data-id="${p.id}">
         <div class="card-media">
@@ -515,6 +524,10 @@ function renderProducts() {
               <button type="button" class="btn-card-add" data-action="add" data-id="${p.id}">${t.card_add}</button>
             </div>
           </div>
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-card-wa" data-action="whatsapp" data-id="${p.id}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.312.609-.391.813-.391h.578c.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.328.031.531-.094.203-.156.328-.313.5-.156.172-.313.391-.453.531-.156.141-.313.297-.141.609.172.297.766 1.266 1.656 2.063 1.141 1.016 2.109 1.328 2.406 1.484.297.141.484.125.656-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.281.094 1.75.828 2.047.969.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
+            <span>${t.card_wa_cta}</span>
+          </a>
         </div>
       </article>`;
     })
@@ -756,6 +769,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Product Grid Delegation
   $("#products-grid").addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
     const btn = e.target.closest("button");
     if (!btn) {
       const card = e.target.closest(".product-card");

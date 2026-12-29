@@ -780,6 +780,27 @@ a {
   background: var(--primary-dark);
 }
 
+.btn-card-wa {
+  margin-top: 10px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--whatsapp);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-card-wa:hover {
+  background: var(--whatsapp-dark);
+  transform: translateY(-1px);
+}
+
 .empty-state {
   text-align: center;
   padding: 42px 20px;
