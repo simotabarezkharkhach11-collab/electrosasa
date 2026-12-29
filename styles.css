@@ -373,7 +373,7 @@ a {
 
 .hero-img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 
@@ -662,7 +662,7 @@ a {
 
 .card-media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   transition: transform 0.35s ease;
 }
@@ -671,23 +671,31 @@ a {
   transform: scale(1.03);
 }
 
-.card-badge {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
-  background: rgba(7, 20, 43, 0.88);
-  color: #ffffff;
-  font-size: 0.76rem;
-  font-weight: 800;
-  padding: 5px 11px;
-  border-radius: 999px;
-}
-
 .card-body {
-  padding: 18px 20px 20px;
+  padding: 16px 20px 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.card-badge {
+  display: inline-block;
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--primary-dark);
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
 .card-brand {
@@ -696,7 +704,6 @@ a {
   color: var(--primary-dark);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 4px;
 }
 
 .card-title {
@@ -1132,20 +1139,23 @@ a {
 
 .modal-media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 
 .modal-grade {
-  position: absolute;
-  bottom: 12px;
-  inset-inline-start: 12px;
   background: var(--navy);
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
+}
+
+.modal-info .card-meta-row {
+  justify-content: flex-start;
+  gap: 10px;
+  padding-inline-end: 46px;
 }
 
 .modal-brand {
@@ -1321,8 +1331,8 @@ a {
 }
 
 .cart-item img {
-  width: 68px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
   border-radius: 8px;
 }

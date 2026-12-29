@@ -6,118 +6,469 @@ const WHATSAPP_NUMBER = "212669484352";
 
 const PRODUCTS = [
   {
-    id: "thinkpad-x1",
-    brand: "Lenovo",
-    name: "Lenovo ThinkPad X1 Carbon",
-    gen: "i5-8365U (8ème Gén)",
+    id: "hp-840-g8-i7",
+    brand: "HP",
+    name: "HP EliteBook 840 G8 (i7 11ème)",
+    gen: "i7-1185G7 vPro (11ème Gén)",
+    baseRam: 16,
+    baseSsd: 512,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 512, label: "512 Go NVMe", delta: 0 }],
+    screen: '14" FHD IPS Antireflet',
+    battery: "Excellente • Bang & Olufsen",
+    price: 4500,
+    image: "assets/stock-20-hp-840-g8-i7.jpg",
+    badgeAr: "الأكثر قوة • Core i7",
+    badgeFr: "Haute Gamme • Core i7",
+    taglineAr: "معالج i7 الجيل 11 مع 512 Go SSD NVMe وصوت Bang & Olufsen الاحترافي.",
+    taglineFr: "Core i7 11ème Gén vPro, 16 Go RAM et 512 Go PCIe NVMe en aluminium CNC.",
+    usages: ["dev", "design", "business"],
+    score: 99
+  },
+  {
+    id: "hp-8-g1a-2025",
+    brand: "HP",
+    name: "HP EliteBook 8 G1a (Modèle 2025)",
+    gen: "Ryzen AI 5 PRO 340 (6C/12T)",
     baseRam: 16,
     baseSsd: 256,
-    screen: '14" FHD IPS Antireflet',
-    battery: "Excellente Autonomie (USB-C)",
-    price: 3450,
-    image: "assets/thinkpad-x1.jpg",
-    badgeAr: "الأكثر طلباً • Ultra Slim",
-    badgeFr: "Best-seller • Ultra Slim",
-    taglineAr: "خفيف بزاف (1.09 كغ)، هيكل كاربون احترافي وأداء سلس.",
-    taglineFr: "Châssis carbone ultra-léger (1,09 kg), fluide et fiable.",
-    usages: ["study", "dev", "business"],
-    score: 88
-  },
-  {
-    id: "elitebook-840",
-    brand: "HP",
-    name: "HP EliteBook 840 G7",
-    gen: "i5-10310U (10ème Gén)",
-    baseRam: 16,
-    baseSsd: 512,
-    screen: '14" FHD IPS Bordures Fines',
-    battery: "Longue Durée + Chargeur Smart",
-    price: 3950,
-    image: "assets/elitebook-840.jpg",
-    badgeAr: "ألومنيوم برو • الجيل 10",
-    badgeFr: "Aluminium Pro • 10ème Gén",
-    taglineAr: "تصميم أنيق بالألومنيوم، مثالي للخدمة المستمرة والشركات.",
-    taglineFr: "Finition aluminium premium, silence et puissance au quotidien.",
-    usages: ["dev", "business", "design"],
-    score: 94
-  },
-  {
-    id: "latitude-7410",
-    brand: "Dell",
-    name: "Dell Latitude 7410",
-    gen: "i7-10610U (10ème Gén)",
-    baseRam: 16,
-    baseSsd: 512,
-    screen: '14" FHD IPS Haute Luminosité',
-    battery: "Excellente • Type-C 65W",
-    price: 4450,
-    image: "assets/latitude-7410.jpg",
-    badgeAr: "قوة i7 • فئة رجال الأعمال",
-    badgeFr: "Core i7 • Business Class",
-    taglineAr: "معالج i7 الجيل العاشر للبرمجة الثقيلة، المالتي-تاسكينغ والمشاريع.",
-    taglineFr: "Processeur Core i7 10ème Gén pour dev, analyse et projets pro.",
+    ramType: "DDR5",
+    ramOptions: [{ val: 16, label: "16 Go DDR5", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '14" Pro Haute Luminosité',
+    battery: "État Neuf • Modèle 2025",
+    price: 6500,
+    image: "assets/stock-05-hp-8g1a.jpg",
+    badgeAr: "موديل 2025 • جيل الذكاء الاصطناعي",
+    badgeFr: "Modèle 2025 • Ryzen AI",
+    taglineAr: "جديد 2025 بمعالج AMD Ryzen AI 5 PRO ورام DDR5 وحالة جديدة بالكامل.",
+    taglineFr: "PC nouvelle génération IA 2025 avec 16 Go DDR5 et Radeon 840M.",
     usages: ["dev", "design", "business"],
     score: 98
   },
   {
-    id: "thinkpad-t14",
-    brand: "Lenovo",
-    name: "Lenovo ThinkPad T14 Gen 1",
-    gen: "Ryzen 5 Pro 4650U (6 Coeurs)",
+    id: "dell-pro-14-ultra7",
+    brand: "Dell",
+    name: "Dell Pro 14 (Core Ultra 7 IA)",
+    gen: "Core Ultra 7 265U (12 Coeurs)",
+    baseRam: 16,
+    baseSsd: 512,
+    ramType: "DDR5",
+    ramOptions: [{ val: 16, label: "16 Go DDR5", delta: 0 }],
+    ssdOptions: [{ val: 512, label: "512 Go NVMe", delta: 0 }],
+    screen: '14" Pro Haute Résolution',
+    battery: "Santé 95,6% (35 cycles)",
+    price: 7200,
+    image: "assets/stock-15-dell-pro-14.jpg",
+    badgeAr: "جيل Intel Ultra 7 • شبه جديد",
+    badgeFr: "Core Ultra 7 • Série 2 IA",
+    taglineAr: "أقوى معالج جيل حديث من إنتل (12 نواة + AI Boost) وبحالة بطارية 95%.",
+    taglineFr: "Intel Core Ultra 7 Series 2, 16 Go DDR5 et 512 Go NVMe quasi neuf.",
+    usages: ["dev", "design", "business"],
+    score: 97
+  },
+  {
+    id: "hp-x360-1040-g8",
+    brand: "HP",
+    name: "HP EliteBook x360 1040 G8 Tactile",
+    gen: "i5-1145G7 vPro (11ème Gén)",
     baseRam: 16,
     baseSsd: 256,
-    screen: '14" FHD IPS',
-    battery: "Autonomie Solide • Clavier Pro",
-    price: 3350,
-    image: "assets/thinkpad-t14.jpg",
-    badgeAr: "قيمة مقابل السعر 🔥",
-    badgeFr: "Top Rapport Qualité/Prix 🔥",
-    taglineAr: "معالج 6 أنوية قوي جداً للبرمجة والتصميم الخفيف والدراسة.",
-    taglineFr: "6 coeurs rapides, parfait pour code, bureautique et études.",
-    usages: ["study", "dev", "design"],
+    ramType: "LPDDR4x",
+    ramOptions: [{ val: 16, label: "16 Go LPDDR4x", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '14" FHD IPS Tactile 360°',
+    battery: "Convertible Tablette • 400 nits",
+    price: 4400,
+    image: "assets/stock-16-hp-x360-1040-g8.jpg",
+    badgeAr: "شاشة تاكتيل 360° 🔄",
+    badgeFr: "Convertible Tactile 360° 🔄",
+    taglineAr: "يتقلب 360 درجة على شكل طابليت بشاشة تاكتيل وهيكل ألومنيوم فخم.",
+    taglineFr: "Convertible tablette tactile IPS 400 nits avec Intel Iris Xe et Wi-Fi 6.",
+    usages: ["business", "design", "study"],
+    score: 96
+  },
+  {
+    id: "acer-aspire-7-gtx1650",
+    brand: "Acer",
+    name: "Acer Aspire 7 Gaming (GTX 1650)",
+    gen: "Ryzen 7 3750H + GTX 1650 4Go",
+    baseRam: 16,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [
+      { val: 256, label: "256 Go SSD (4.000 DH)", delta: 0 },
+      { val: 512, label: "512 Go SSD (4.300 DH)", delta: 300 }
+    ],
+    screen: '15.6" Full HD',
+    battery: "Santé 78% • GPU Dédiée 4Go",
+    price: 4000,
+    image: "assets/stock-02-acer-aspire7.jpg",
+    badgeAr: "Gaming & مونتاج 🔥",
+    badgeFr: "Gaming & Montage 🔥",
+    taglineAr: "بكارت غرافيك مخصصة NVIDIA GTX 1650 4Go للمونتاج، الهندسة والألعاب.",
+    taglineFr: "Ryzen 7 + NVIDIA GTX 1650 4 Go dédiée pour montage, architecture et jeux.",
+    usages: ["design", "dev", "study"],
+    score: 95
+  },
+  {
+    id: "asus-vivobook-15-x1504",
+    brand: "ASUS",
+    name: "ASUS VivoBook 15 X1504VAPF",
+    gen: "Intel Core 5 120U (10 Coeurs)",
+    baseRam: 16,
+    baseSsd: 512,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go RAM", delta: 0 }],
+    ssdOptions: [{ val: 512, label: "512 Go SSD", delta: 0 }],
+    screen: '15.6" FHD • Charnière 180°',
+    battery: "État 95,5% (6 cycles)",
+    price: 3900,
+    image: "assets/stock-01-asus-vivobook15.jpg",
+    badgeAr: "جيل 2025 • 6 دورات بطارية",
+    badgeFr: "Core 5 (2025) • 6 cycles",
+    taglineAr: "بطارية شبه جديدة (95.5% / 6 سيكل) ومعالج Core 5 120U بـ 10 أنوية.",
+    taglineFr: "Intel Core 5 120U jusqu'à 5.0 GHz, charnière 180° et batterie quasi neuve.",
+    usages: ["study", "dev", "business"],
+    score: 94
+  },
+  {
+    id: "dell-latitude-3540-i5-13",
+    brand: "Dell",
+    name: "Dell Latitude 3540 (i5 13ème)",
+    gen: "i5-1335U (13ème • 10 Coeurs)",
+    baseRam: 16,
+    baseSsd: 512,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 512, label: "512 Go NVMe", delta: 0 }],
+    screen: '15.6" FHD + Pavé Numérique',
+    battery: "Webcam FHD + IR • Wi-Fi",
+    price: 4400,
+    image: "assets/stock-09-dell-3540-i5-13.jpg",
+    badgeAr: "الجيل 13 • شاشة كبيرة",
+    badgeFr: "13ème Gén • Pavé Numérique",
+    taglineAr: "الجيل الثالث عشر بـ 10 أنوية و 512 Go SSD وكاميرا Face ID + كلافي كامل.",
+    taglineFr: "i5-1335U 13ème Gén, 16 Go 3200 MHz, 512 Go NVMe et caméra FHD IR.",
+    usages: ["business", "dev", "study"],
+    score: 93
+  },
+  {
+    id: "dell-latitude-3540-i5-12",
+    brand: "Dell",
+    name: "Dell Latitude 3540 (i5 12ème)",
+    gen: "i5-1235U (12ème • 10 Coeurs)",
+    baseRam: 16,
+    baseSsd: 512,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 512, label: "512 Go NVMe", delta: 0 }],
+    screen: '15.6" FHD IPS • Wi-Fi 6E',
+    battery: "Excellente • Chargeur Dell",
+    price: 4100,
+    image: "assets/stock-06-dell-3540-i5-12.jpg",
+    badgeAr: "الجيل 12 • Wi-Fi 6E",
+    badgeFr: "12ème Gén • 512 Go NVMe",
+    taglineAr: "الجيل الثاني عشر بـ 10 أنوية وشاشة IPS واسعة 15.6\" ورام 16 Go.",
+    taglineFr: "Core i5-1235U 10 coeurs, 16 Go DDR4, 512 Go SSD M.2 NVMe et Iris Xe.",
+    usages: ["business", "dev", "study"],
     score: 92
   },
   {
-    id: "elitebook-830",
+    id: "acer-aspire-lite-15",
+    brand: "Acer",
+    name: "Acer Aspire Lite 15 (Ryzen 7)",
+    gen: "Ryzen 7 5825U (8 Coeurs/16T)",
+    baseRam: 16,
+    baseSsd: "SSD NVMe",
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: "SSD NVMe", label: "SSD NVMe Rapide", delta: 0 }],
+    screen: '15.6" FHD • Charnière 180°',
+    battery: "État 91,3% (5 cycles)",
+    price: 3900,
+    image: "assets/stock-04-acer-lite15.jpg",
+    badgeAr: "Ryzen 7 • 5 دورات بطارية",
+    badgeFr: "Ryzen 7 • 8 Coeurs",
+    taglineAr: "معالج Ryzen 7 بـ 8 أنوية و16 خيط للخدمة والبرمجة، بطارية 91% فقط 5 سيكل.",
+    taglineFr: "Ryzen 7 5825U 8 coeurs, 16 Go RAM, USB-C, Wi-Fi 6 et charnière 180°.",
+    usages: ["dev", "study", "business"],
+    score: 91
+  },
+  {
+    id: "lenovo-thinkpad-t14s",
+    brand: "Lenovo",
+    name: "Lenovo ThinkPad T14s Tactile",
+    gen: "i7 10ème vPro (4.90 GHz)",
+    baseRam: 16,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '14" FHD IPS Tactile + Face ID',
+    battery: "Excellente • Type-C Original",
+    price: 3900,
+    image: "assets/stock-19-lenovo-t14s.jpg",
+    badgeAr: "Core i7 • تاكتيل + Face ID",
+    badgeFr: "Core i7 • Tactile + Face ID",
+    taglineAr: "ثينكباد سليم رفيع مع i7 الجيل 10، شاشة تاكتيل، Face ID وكلافي مضيء.",
+    taglineFr: "Ultra Slim Carbone i7 10ème Gén, écran tactile IPS, Face ID et rétroéclairé.",
+    usages: ["dev", "business", "design"],
+    score: 90
+  },
+  {
+    id: "hp-840-g8-i5",
     brand: "HP",
-    name: "HP EliteBook 830 G6",
-    gen: "i5-8265U (8ème Gén)",
+    name: "HP EliteBook 840 G8 (i5 11ème)",
+    gen: "i5 11ème Gén vPro (Iris Xe)",
+    baseRam: 16,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [
+      { val: 16, label: "16 Go DDR4", delta: 0 },
+      { val: 32, label: "32 Go DDR4 (+600 DH)", delta: 600 }
+    ],
+    ssdOptions: [
+      { val: 256, label: "256 Go NVMe", delta: 0 },
+      { val: 512, label: "512 Go NVMe (+300 DH)", delta: 300 }
+    ],
+    screen: '14" FHD IPS',
+    battery: "Excellente • Chargeur HP",
+    price: 3700,
+    image: "assets/stock-21-hp-840-g8-i5.jpg",
+    badgeAr: "قابل للتطوير لـ 32 Go 🚀",
+    badgeFr: "Évolutif 32 Go / 512 Go",
+    taglineAr: "إيليت بوك فخم مع Intel Iris Xe وقابلية ترقية الرام لـ 32 Go و SSD لـ 512 Go.",
+    taglineFr: "i5 11ème Gén vPro + Intel Iris Xe, extensible jusqu'à 32 Go RAM et 512 Go NVMe.",
+    usages: ["dev", "business", "design"],
+    score: 89
+  },
+  {
+    id: "dell-vostro-3500-mx350",
+    brand: "Dell",
+    name: "Dell Vostro 3500 (MX350)",
+    gen: "i5-1135G7 + NVIDIA MX350",
+    baseRam: 16,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '15.6" FHD LED Antireflet',
+    battery: "Double Carte Graphique",
+    price: 3800,
+    image: "assets/stock-08-dell-vostro-3500.jpg",
+    badgeAr: "كارت غرافيك MX350 🎮",
+    badgeFr: "Double Graphique MX350",
+    taglineAr: "معالج الجيل 11 مع كارت NVIDIA GeForce MX350 للديزاين والمونتاج الخفيف.",
+    taglineFr: "i5 11ème Gén + double graphique Intel Iris Xe & NVIDIA GeForce MX350.",
+    usages: ["design", "dev", "study"],
+    score: 88
+  },
+  {
+    id: "hp-830-g7",
+    brand: "HP",
+    name: "HP EliteBook 830 G7 (AZERTY)",
+    gen: "i5-10310U (10ème Gén)",
+    baseRam: 16,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '13.3" FHD • Poids 1.20 kg',
+    battery: "Excellente • Clavier AZERTY",
+    price: 3300,
+    image: "assets/stock-13-hp-830-g7.jpg",
+    badgeAr: "خفيف 1.2kg • AZERTY",
+    badgeFr: "Ultra Léger 1.2kg • AZERTY",
+    taglineAr: "وزن خفيف (1.2 كغ) مع كلافي فرنسي AZERTY، رام 16 Go، ومنافذ Thunderbolt.",
+    taglineFr: "Clavier AZERTY, 16 Go DDR4 3200 MHz, 256 Go NVMe et châssis 1.20 kg.",
+    usages: ["study", "business", "dev"],
+    score: 87
+  },
+  {
+    id: "lenovo-ideapad-3-r5",
+    brand: "Lenovo",
+    name: "Lenovo IdeaPad 3 (Ryzen 5)",
+    gen: "Ryzen 5 5500U (6C/12T)",
+    baseRam: 16,
+    baseSsd: 512,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go RAM", delta: 0 }],
+    ssdOptions: [{ val: 512, label: "512 Go SSD", delta: 0 }],
+    screen: '15" FHD • Privacy Shutter',
+    battery: "Windows 11 • Multitâche",
+    price: 3200,
+    image: "assets/stock-03-lenovo-ideapad3.jpg",
+    badgeAr: "أفضل قيمة/ثمن 💎",
+    badgeFr: "Top Qualité / Prix 💎",
+    taglineAr: "معالج 6 أنوية Ryzen 5 مع 16 Go RAM و 512 Go SSD للدراسة، البرمجة والشغل اليومي.",
+    taglineFr: "Ryzen 5 5500U 6 coeurs, 16 Go RAM et 512 Go SSD pour études et pro.",
+    usages: ["study", "dev", "business"],
+    score: 86
+  },
+  {
+    id: "hp-840-g7",
+    brand: "HP",
+    name: "HP EliteBook 840 G7",
+    gen: "i5-10310U (10ème Gén)",
     baseRam: 8,
     baseSsd: 256,
-    screen: '13.3" FHD IPS Compact',
-    battery: "Excellente • Très Léger",
-    price: 2690,
-    image: "assets/elitebook-830.jpg",
-    badgeAr: "اقتصادي للطلبة 📚",
-    badgeFr: "Idéal Étudiants 📚",
-    taglineAr: "حجم مدمج عملي للتنقل والجامعة بثمن في المتناول.",
-    taglineFr: "Format compact 13.3 pouces facile à transporter pour les cours.",
+    ramType: "DDR4",
+    ramOptions: [
+      { val: 8, label: "8 Go DDR4", delta: 0 },
+      { val: 16, label: "16 Go DDR4 (+300 DH)", delta: 300 }
+    ],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '14" FHD IPS • Comme Neuf',
+    battery: "Excellente • 1.33 kg",
+    price: 3100,
+    image: "assets/stock-14-hp-840-g7.jpg",
+    badgeAr: "نظافة كأنه جديد 💎",
+    badgeFr: "État Comme Neuf 💎",
+    taglineAr: "تصميم ألومنيوم أنيق كأنه جديد مع معالج الجيل 10 وإمكانية الزيادة لـ 16 Go.",
+    taglineFr: "i5 10ème Gén en état comme neuf, finitions CNC avec option 16 Go DDR4.",
+    usages: ["study", "business", "dev"],
+    score: 85
+  },
+  {
+    id: "hp-probook-450-g7",
+    brand: "HP",
+    name: "HP ProBook 450 G7 (15.6\")",
+    gen: "i5-10210U (10ème Gén)",
+    baseRam: 8,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [
+      { val: 8, label: "8 Go DDR4", delta: 0 },
+      { val: 16, label: "16 Go DDR4 (+300 DH)", delta: 300 }
+    ],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '15.6" FHD + Pavé Numérique',
+    battery: "Autonomie Solide",
+    price: 2900,
+    image: "assets/stock-07-hp-450-g7.jpg",
+    badgeAr: "الجيل 10 • شاشة كبيرة",
+    badgeFr: "10ème Gén • 15.6\" FHD",
+    taglineAr: "بروبوك بشاشة 15.6\" ولوحة أرقام كاملة للمحاسبة والشركات مع الجيل العاشر.",
+    taglineFr: "Grand écran 15.6\" FHD, Core i5-10210U et option 16 Go RAM pour la gestion.",
+    usages: ["business", "study"],
+    score: 84
+  },
+  {
+    id: "dell-latitude-5410",
+    brand: "Dell",
+    name: "Dell Latitude 5410 (16 Go)",
+    gen: "i5 10ème Gén (8 CPUs)",
+    baseRam: 16,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [{ val: 16, label: "16 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '14" FHD • Clavier Rétroéclairé',
+    battery: "Excellente • Type-C",
+    price: 2800,
+    image: "assets/stock-10-dell-5410.jpg",
+    badgeAr: "همزة 16 Go • الجيل 10 🔥",
+    badgeFr: "Offre 16 Go • 10ème Gén",
+    taglineAr: "ثمن مناسب بزاف مع 16 Go RAM ومعالج i5 الجيل العاشر وكلافي مضيء.",
+    taglineFr: "16 Go DDR4 et i5 10ème Gén dans un châssis Latitude 14\" robuste.",
+    usages: ["study", "dev", "business"],
+    score: 83
+  },
+  {
+    id: "lenovo-thinkpad-l13-g3",
+    brand: "Lenovo",
+    name: "Lenovo ThinkPad L13 Gen 3",
+    gen: "Core i3 12ème Génération",
+    baseRam: 8,
+    baseSsd: 128,
+    ramType: "DDR4",
+    ramOptions: [{ val: 8, label: "8 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 128, label: "128 Go NVMe", delta: 0 }],
+    screen: '13.3" FHD • 1.26 kg',
+    battery: "Thunderbolt 4 • MIL-STD-810H",
+    price: 2700,
+    image: "assets/stock-18-lenovo-l13-g3.jpg",
+    badgeAr: "ثينكباد جيل 12 • 1.26kg",
+    badgeFr: "12ème Gén • Ultra Portable",
+    taglineAr: "ثينكباد حديث بالجيل 12 ومنافذ Thunderbolt 4 خفيف ومتين للدراسة والتنقل.",
+    taglineFr: "ThinkPad 12ème Gén ultra-compact 1.26 kg certifié militaire pour études & bureau.",
+    usages: ["study", "business"],
+    score: 82
+  },
+  {
+    id: "dell-latitude-5590",
+    brand: "Dell",
+    name: "Dell Latitude 5590 (15.6\")",
+    gen: "i5-8350U (8ème • 8 CPUs)",
+    baseRam: 8,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [
+      { val: 8, label: "8 Go DDR4", delta: 0 },
+      { val: 16, label: "16 Go DDR4 (+300 DH)", delta: 300 }
+    ],
+    ssdOptions: [{ val: 256, label: "256 Go NVMe", delta: 0 }],
+    screen: '15.6" FHD • Clavier Rétroéclairé',
+    battery: "Excellente • Très Propre",
+    price: 2300,
+    image: "assets/stock-12-dell-5590.jpg",
+    badgeAr: "ثمن اقتصادي • 15.6\" FHD",
+    badgeFr: "Économique • 15.6\" FHD",
+    taglineAr: "شاشة 15.6\" واضحة مع كلافي مضيء ومعالج رباعي النواة الجيل الثامن بثمن رائع.",
+    taglineFr: "Latitude 15.6\" FHD rétroéclairé, très propre, idéal bureautique & gestion.",
+    usages: ["study", "business"],
+    score: 81
+  },
+  {
+    id: "hp-probook-650-g2",
+    brand: "HP",
+    name: "HP ProBook 650 G2",
+    gen: "i5 6ème (Option 7ème +100 DH)",
+    baseRam: 8,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [{ val: 8, label: "8 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go SSD", delta: 0 }],
+    screen: '15.6" Pro + Pavé Numérique',
+    battery: "Excellente • Chargeur Original",
+    price: 2000,
+    image: "assets/stock-11-hp-650-g2.jpg",
+    badgeAr: "بداية 2.000 DH • للمحاسبة",
+    badgeFr: "Prix Doux • Bureautique",
+    taglineAr: "أفضل خيار اقتصادي للمحاسبة والدراسة بشاشة كبيرة 15.6\" وكلافي الأرقام.",
+    taglineFr: "Robuste avec pavé numérique et 256 Go SSD (option i5 7ème Gén +100 DH).",
     usages: ["study", "business"],
     score: 80
   },
   {
-    id: "latitude-5510",
-    brand: "Dell",
-    name: "Dell Latitude 5510 (15.6\")",
-    gen: "i5-10310U (10ème Gén)",
-    baseRam: 16,
-    baseSsd: 512,
-    screen: '15.6" FHD IPS + Pavé Numérique',
-    battery: "Excellente • Ports Complets",
-    price: 3890,
-    image: "assets/latitude-5510.jpg",
-    badgeAr: "شاشة كبيرة + Pavé Numérique",
-    badgeFr: "Grand Écran + Pavé Numérique",
-    taglineAr: "مناسب للمحاسبة، Excel، الهندسة والناس اللي كيحتاجو شاشة واسعة.",
-    taglineFr: "Confort 15,6 pouces avec pavé numérique pour gestion et compta.",
-    usages: ["business", "design", "study"],
-    score: 90
+    id: "hp-elitebook-820-g3",
+    brand: "HP",
+    name: "HP EliteBook 820 G3 Compact",
+    gen: "i5 6ème Génération (3.0 GHz)",
+    baseRam: 8,
+    baseSsd: 256,
+    ramType: "DDR4",
+    ramOptions: [{ val: 8, label: "8 Go DDR4", delta: 0 }],
+    ssdOptions: [{ val: 256, label: "256 Go SSD", delta: 0 }],
+    screen: '12.5" Compact • Léger',
+    battery: "Excellente • Pratique",
+    price: 1900,
+    image: "assets/stock-17-hp-820-g3.jpg",
+    badgeAr: "ثمن ممتاز 1.900 DH ✨",
+    badgeFr: "Format Compact • 1.900 DH",
+    taglineAr: "خفيف وصغير الحجم (12.5\") عملي بزاف للتنقل، المكتبيات والدراسة بـ 1.900 درهم فقط.",
+    taglineFr: "Compact 12.5\", 8 Go DDR4 et 256 Go SSD parfait pour étudiants et déplacements.",
+    usages: ["study", "business"],
+    score: 79
   }
 ];
 
 const I18N = {
   ar: {
-    strip_delivery: "📍 الدار البيضاء (شارع أنوال، زنقة ليرميتاج) • التوصيل لجميع المدن المغربية 🇲🇦",
+    strip_delivery: "📍 الدار البيضاء (شارع أنوال، زنقة ليرميتاج) • توصيل سريع 24h/48h لجميع المدن 🇲🇦",
     brand_city: "شارع أنوال • الدار البيضاء",
     nav_catalog: "الحواسيب المتوفرة",
     nav_inspection: "الفحص والضمان",
@@ -126,7 +477,7 @@ const I18N = {
     cart_btn: "السلة",
     hero_kicker: "متجر متخصص في الحواسيب المهنية المستوردة • شارع أنوال، الدار البيضاء",
     hero_title: "حواسيب مستوردة برو، مفحوصة 100% وبضمان حقيقي.",
-    hero_subtitle: "عوض ما تضيع فلوسك فـ بيسي جديد اقتصادي بمواصفات ضعيفة، اختار جودة الشركات العالمية (ThinkPad، EliteBook، Latitude) بأداء مضاعف، ثمن معقول، وتجربة كاملة قبل الدفع.",
+    hero_subtitle: "عوض ما تضيع فلوسك فـ بيسي جديد اقتصادي بمواصفات ضعيفة، اختار جودة الشركات العالمية (HP، Dell، Lenovo، Acer، ASUS) بأداء مضاعف، ثمن معقول، وتوصيل سريع 24h/48h لجميع المدن.",
     hero_cta_browse: "تصفح الحواسيب المتوفرة",
     hero_cta_wa: "استشارة مجانية عبر واتساب",
     metric_pts: "+12 نقطة",
@@ -137,10 +488,10 @@ const I18N = {
     hero_card_btn: "شوف العرض",
     trust_1_t: "ضمان مكتوب وحقيقي",
     trust_1_d: "ثقة وأمان كامل على جميع الحواسيب والعتاد الداخلي.",
-    trust_2_t: "التجربة قبل الدفع",
-    trust_2_d: "قلّب الجهاز، اختبر الشاشة والسرعة عاد خلّص.",
+    trust_2_t: "توصيل سريع 24h/48h",
+    trust_2_d: "شحن سريع وآمن لباب دارك بالدار البيضاء وكل مدن المغرب.",
     trust_3_t: "توصيل لجميع المدن 🇲🇦",
-    trust_3_d: "توصيل سريع بالدار البيضاء وبأمان لكل مدن المغرب.",
+    trust_3_d: "توصيل فوري بالدار البيضاء وبأمان لكل مدن المغرب.",
     trust_4_t: "شاحن أصلي + Windows مفعّل",
     trust_4_d: "البيسي كيوصلك واجد للخدمة مباشرة من النهار الأول.",
     finder_title: "ما عرفتيش آش تختار؟ اختار مجال خدمتك:",
@@ -153,7 +504,7 @@ const I18N = {
     catalog_title: "الحواسيب المتوفرة حالياً",
     catalog_subtitle: "جميع الأجهزة مستوردة، نظيفة، ومفحوصة قطعة بقطعة مع إمكانية تطوير RAM أو SSD.",
     filter_all: "الكل",
-    search_ph: "ابحث بالموديل (مثال: ThinkPad، i7، 16 Go)...",
+    search_ph: "ابحث بالموديل (مثال: EliteBook، Latitude، i5، 16 Go)...",
     sort_featured: "الأكثر مبيعاً",
     sort_asc: "الثمن: من الأرخص",
     sort_desc: "الثمن: من الأعلى",
@@ -178,8 +529,8 @@ const I18N = {
     step1_d: "اختبار المعالج تحت الضغط، حرارة التبريد، فحص صحة SSD والـ RAM، سلامة الشاشة IPS، لوحة المفاتيح، والبطارية.",
     step2_t: "فيديو مباشر للجهاز قبل الإرسال",
     step2_d: "كنصورو لك الحاسوب اللي غيتسيفط لك بالضبط مع المواصفات والحالة الخارجية فـ واتساب باش تكون مطمئن.",
-    step3_t: "توصيل سريع وتجربة عند الاستلام",
-    step3_d: "تسليم فوري داخل الدار البيضاء أو إرسال سريع لجميع المدن المغربية مع الضمان المكتوب والشاحن الأصلي.",
+    step3_t: "توصيل سريع 24h/48h لباب دارك",
+    step3_d: "تسليم فوري داخل الدار البيضاء أو إرسال سريع فـ 24h/48h لجميع المدن المغربية مع الضمان المكتوب والشاحن الأصلي.",
     faq_title: "الأسئلة اللي كيطرحوها الزبناء ديالنا",
     cta_b_title: "تقلب على موديل معيّن أو خاصك نصيحة حسب الميزانية؟",
     cta_b_desc: "صيفط لينا ميساج فـ واتساب وقولينا مجال خدمتك، نرشحو لك أفضل جهاز واجد فالمخزون دابا.",
@@ -188,7 +539,7 @@ const I18N = {
     footer_links_t: "روابط سريعة",
     footer_contact_t: "التواصل والطلبات",
     footer_address: "📍 شارع أنوال، زنقة ليرميتاج (Avenue Anoual, Rue l'Hermitage) — الدار البيضاء",
-    footer_loc: "🚚 التوصيل لجميع المدن المغربية 🇲🇦",
+    footer_loc: "🚚 توصيل سريع 24h/48h لجميع المدن 🇲🇦",
     footer_hours: "الإثنين – السبت: 10:00 – 20:30",
     footer_copy: "© 2026 Electro Sasa — جميع الحقوق محفوظة",
     opt_ram_label: "سعة الذاكرة (RAM):",
@@ -214,8 +565,8 @@ const I18N = {
     toast_empty_cart: "السلة خاوية! أضف جهاز أولاً.",
     faqs: [
       {
-        q: "فين كاين المحل ديالكم، وواش نقدر نجرب الحاسوب قبل ما نخلص؟",
-        a: "مرحبا بك عندنا فـ الدار البيضاء: شارع أنوال، زنقة ليرميتاج (Avenue Anoual, Rue l'Hermitage). وعند التوصيل لباقي المدن المغربية، عندك الحق تقلّب وتجرب الجهاز وتتأكد من المواصفات قبل الدفع."
+        q: "فين كاين المحل ديالكم، وشحال كياخد التوصيل للمدن؟",
+        a: "مرحبا بك عندنا فـ الدار البيضاء: شارع أنوال، زنقة ليرميتاج (Avenue Anoual, Rue l'Hermitage). وبالنسبة لباقي المدن المغربية، التوصيل السريع كيوصل فـ 24h/48h مع الضمان والشاحن الأصلي."
       },
       {
         q: "شنو كيشمل الضمان ديال Electro Sasa؟",
@@ -223,11 +574,11 @@ const I18N = {
       },
       {
         q: "واش الحواسيب مستوردة فعلاً وكتجي بالشاحن الأصلي؟",
-        a: "نعم، جميع الأجهزة ديالنا مستوردة من فئة الشركات (Grade A+) مفحوصة 100% وكتجي مع شاحن أصلي ومثبت عليها Windows 11 Pro والبرامج الأساسية."
+        a: "نعم، جميع الأجهزة ديالنا مستوردة من فئة الشركات (Grade A+) مفحوصة 100% وكتجي مع شاحن أصلي ومثبت عليها Windows Pro والبرامج الأساسية."
       },
       {
         q: "واش ممكن نزيد RAM أو SSD فالجهاز اللي بغيت؟",
-        a: "طبعاً! تقدر تختار التطوير مباشرة داخل صفحة التفاصيل (مثلاً الترقية لـ 16 Go RAM أو 512 Go SSD NVMe) وكنركبوها ليك قبل التسليم."
+        a: "طبعاً! فالموديلات لي كتدعم الترقية، تقدر تختار مباشرة 16 Go أو 32 Go RAM أو 512 Go SSD NVMe داخل نافذة التفاصيل وكنركبوها ليك قبل الإرسال."
       }
     ],
     usageTips: {
@@ -238,7 +589,7 @@ const I18N = {
     }
   },
   fr: {
-    strip_delivery: "📍 Casablanca (Av. Anoual, Rue l'Hermitage) • Livraison partout au Maroc 🇲🇦",
+    strip_delivery: "📍 Casablanca (Av. Anoual, Rue l'Hermitage) • Livraison rapide 24h/48h partout au Maroc 🇲🇦",
     brand_city: "Av. Anoual • Casablanca",
     nav_catalog: "Catalogue PC",
     nav_inspection: "Test & Garantie",
@@ -247,7 +598,7 @@ const I18N = {
     cart_btn: "Panier",
     hero_kicker: "Boutique PC Pro Importés • Av. Anoual, Rue l'Hermitage, Casablanca",
     hero_title: "PCs Pro Importés, Testés à 100% & Garantis au Maroc.",
-    hero_subtitle: "Au lieu d'acheter du neuf entrée de gamme en plastique à performances limitées, profitez de gammes professionnelles (ThinkPad, EliteBook, Latitude) plus puissantes, moins chères et vérifiées avant paiement.",
+    hero_subtitle: "Au lieu d'acheter du neuf entrée de gamme en plastique à performances limitées, profitez de gammes professionnelles (HP, Dell, Lenovo, Acer, ASUS) plus puissantes, moins chères et livrées en 24h/48h.",
     hero_cta_browse: "Voir les PC disponibles",
     hero_cta_wa: "Conseil gratuit WhatsApp",
     metric_pts: "+12 points",
@@ -258,10 +609,10 @@ const I18N = {
     hero_card_btn: "Voir l'offre",
     trust_1_t: "Garantie Écrite Réelle",
     trust_1_d: "Sérénité totale sur la carte mère, le CPU, la RAM et le SSD.",
-    trust_2_t: "Test Avant Paiement",
-    trust_2_d: "Allumez et inspectez votre PC avant de régler à la réception.",
+    trust_2_t: "Livraison Rapide 24h/48h",
+    trust_2_d: "Expédition express à Casablanca et partout au Maroc en 24h/48h.",
     trust_3_t: "Livraison Partout au Maroc 🇲🇦",
-    trust_3_d: "Remise en main propre à Casablanca ou expédition sécurisée 24-48h.",
+    trust_3_d: "Remise en main propre à Casablanca ou expédition sécurisée 24h/48h.",
     trust_4_t: "Chargeur Original + Windows Pro",
     trust_4_d: "Livré prêt à travailler dès l'ouverture avec logiciels de base.",
     finder_title: "Besoin d'aide ? Choisissez votre usage :",
@@ -274,7 +625,7 @@ const I18N = {
     catalog_title: "Notre Stock Disponible",
     catalog_subtitle: "PC professionnels importés, propres et testés avec possibilité d'extension RAM / SSD.",
     filter_all: "Tous",
-    search_ph: "Rechercher (ex: ThinkPad, i7, 16 Go)...",
+    search_ph: "Rechercher (ex: EliteBook, Latitude, i5, 16 Go)...",
     sort_featured: "Populaires",
     sort_asc: "Prix croissant",
     sort_desc: "Prix décroissant",
@@ -299,8 +650,8 @@ const I18N = {
     step1_d: "Stress test CPU, températures, santé SSD/RAM, pixels écran IPS, clavier et tenue batterie.",
     step2_t: "Vidéo Réelle Avant Expédition",
     step2_d: "Nous vous envoyons une vidéo du PC exact sur WhatsApp avec ses caractéristiques avant envoi.",
-    step3_t: "Livraison Rapide & Paiement Sécurisé",
-    step3_d: "Livraison rapide à Casablanca et expédition partout au Maroc avec chargeur original et garantie.",
+    step3_t: "Livraison Express 24h/48h",
+    step3_d: "Livraison rapide à Casablanca et expédition 24h/48h partout au Maroc avec chargeur original et garantie.",
     faq_title: "Questions Fréquentes",
     cta_b_title: "Vous cherchez un modèle précis ou un conseil selon votre budget ?",
     cta_b_desc: "Écrivez-nous sur WhatsApp avec votre besoin et recevez nos meilleures propositions du jour.",
@@ -309,7 +660,7 @@ const I18N = {
     footer_links_t: "Liens Rapides",
     footer_contact_t: "Contact & Commandes",
     footer_address: "📍 Avenue Anoual, Rue l'Hermitage — Casablanca, Maroc",
-    footer_loc: "🚚 Livraison dans toutes les villes du Maroc 🇲🇦",
+    footer_loc: "🚚 Livraison rapide 24h/48h partout au Maroc 🇲🇦",
     footer_hours: "Lundi – Samedi : 10h00 – 20h30",
     footer_copy: "© 2026 Electro Sasa — Tous droits réservés",
     opt_ram_label: "Mémoire (RAM) :",
@@ -335,8 +686,8 @@ const I18N = {
     toast_empty_cart: "Votre panier est vide !",
     faqs: [
       {
-        q: "Où se trouve votre boutique et puis-je tester le PC avant de payer ?",
-        a: "Nous sommes situés à Casablanca : Avenue Anoual, Rue l'Hermitage. Sur place comme lors de la livraison dans toutes les villes du Maroc, vous vérifiez l'état et les performances avant paiement."
+        q: "Où se trouve votre boutique et quel est le délai de livraison ?",
+        a: "Nous sommes situés à Casablanca : Avenue Anoual, Rue l'Hermitage. Nous livrons rapidement à Casablanca et en 24h/48h dans toutes les villes du Maroc."
       },
       {
         q: "Que couvre la garantie Electro Sasa ?",
@@ -344,11 +695,11 @@ const I18N = {
       },
       {
         q: "Le chargeur original est-il inclus ?",
-        a: "Oui, tous nos laptops sont livrés avec chargeur original, batterie testée et Windows 11 Pro prêt à l'emploi."
+        a: "Oui, tous nos laptops sont livrés avec chargeur original, batterie testée et Windows Pro prêt à l'emploi."
       },
       {
         q: "Peut-on augmenter la RAM ou le SSD avant livraison ?",
-        a: "Tout à fait ! Choisissez directement 16 Go RAM ou 512 Go SSD NVMe dans la fenêtre de configuration avant commande."
+        a: "Tout à fait ! Choisissez directement les options disponibles dans la fenêtre de configuration avant commande."
       }
     ],
     usageTips: {
@@ -400,13 +751,18 @@ function formatPrice(dh) {
   return `${dh.toLocaleString("fr-FR")} DH`;
 }
 
+function formatSsdLabel(ssd) {
+  return typeof ssd === "number" ? `${ssd} Go SSD NVMe` : String(ssd);
+}
+
+function formatSsdShort(ssd) {
+  return typeof ssd === "number" ? `${ssd} Go SSD` : String(ssd);
+}
+
 function calcProductPrice(prod, ram, ssd) {
-  let p = prod.price;
-  if (ram > prod.baseRam && ram === 16 && prod.baseRam === 8) p += 250;
-  if (ram < prod.baseRam && ram === 8 && prod.baseRam === 16) p -= 200;
-  if (ssd > prod.baseSsd && ssd === 512 && prod.baseSsd === 256) p += 300;
-  if (ssd < prod.baseSsd && ssd === 256 && prod.baseSsd === 512) p -= 250;
-  return p;
+  const rOpt = (prod.ramOptions || []).find((o) => String(o.val) === String(ram));
+  const sOpt = (prod.ssdOptions || []).find((o) => String(o.val) === String(ssd));
+  return prod.price + (rOpt ? rOpt.delta : 0) + (sOpt ? sOpt.delta : 0);
 }
 
 function applyLanguage() {
@@ -494,29 +850,32 @@ function renderProducts() {
   grid.innerHTML = list
     .map((p) => {
       const badge = state.lang === "ar" ? p.badgeAr : p.badgeFr;
+      const ssdText = formatSsdShort(p.baseSsd);
       const waMsg =
         state.lang === "ar"
-          ? `السلام عليكم Electro Sasa، بغيت نستفسر/نطلب هاد الحاسوب: ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${p.baseSsd} Go SSD) بثمن ${formatPrice(p.price)}`
-          : `Bonjour Electro Sasa, je suis intéressé(e) par : ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${p.baseSsd} Go SSD) à ${formatPrice(p.price)}`;
+          ? `السلام عليكم Electro Sasa، بغيت نستفسر/نطلب هاد الحاسوب: ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${ssdText}) بثمن ${formatPrice(p.price)}`
+          : `Bonjour Electro Sasa, je suis intéressé(e) par : ${p.name} (${p.gen} / ${p.baseRam} Go RAM / ${ssdText}) à ${formatPrice(p.price)}`;
       const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
       return `
       <article class="product-card" data-id="${p.id}">
         <div class="card-media">
           <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          <span class="card-badge">${badge}</span>
         </div>
         <div class="card-body">
-          <span class="card-brand">${p.brand}</span>
+          <div class="card-meta-row">
+            <span class="card-brand">${p.brand}</span>
+            <span class="card-badge">${badge}</span>
+          </div>
           <h3 class="card-title">${p.name}</h3>
           <div class="card-specs">
-            <span class="spec-tag">${p.gen}</span>
-            <span class="spec-tag">${p.baseRam} Go RAM</span>
-            <span class="spec-tag">${p.baseSsd} Go SSD NVMe</span>
-            <span class="spec-tag">${p.screen}</span>
+            <span class="spec-tag" dir="ltr">${p.gen}</span>
+            <span class="spec-tag" dir="ltr">${p.baseRam} Go ${p.ramType || "RAM"}</span>
+            <span class="spec-tag" dir="ltr">${formatSsdLabel(p.baseSsd)}</span>
+            <span class="spec-tag" dir="ltr">${p.screen}</span>
           </div>
           <div class="card-footer">
             <div class="card-price">
-              <strong>${formatPrice(p.price)}</strong>
+              <strong dir="ltr">${formatPrice(p.price)}</strong>
               <span>${t.card_in_stock}</span>
             </div>
             <div class="card-btns">
@@ -537,7 +896,6 @@ function renderProducts() {
 function openProductModal(id) {
   const prod = PRODUCTS.find((x) => x.id === id);
   if (!prod) return;
-  const t = I18N[state.lang];
   state.activeModalProduct = prod;
   state.modalRam = prod.baseRam;
   state.modalSsd = prod.baseSsd;
@@ -550,10 +908,10 @@ function openProductModal(id) {
   $("#modal-tagline").textContent = state.lang === "ar" ? prod.taglineAr : prod.taglineFr;
 
   $("#modal-specs").innerHTML = `
-    <div class="modal-spec-box"><span>CPU</span><strong>${prod.gen}</strong></div>
-    <div class="modal-spec-box"><span>Écran</span><strong>${prod.screen}</strong></div>
-    <div class="modal-spec-box"><span>Batterie</span><strong>${prod.battery}</strong></div>
-    <div class="modal-spec-box"><span>Système</span><strong>Windows 11 Pro</strong></div>
+    <div class="modal-spec-box"><span>CPU</span><strong dir="ltr">${prod.gen}</strong></div>
+    <div class="modal-spec-box"><span>Écran</span><strong dir="ltr">${prod.screen}</strong></div>
+    <div class="modal-spec-box"><span>Batterie</span><strong dir="ltr">${prod.battery}</strong></div>
+    <div class="modal-spec-box"><span>Système</span><strong dir="ltr">Windows Pro</strong></div>
   `;
 
   renderModalOptions();
@@ -562,18 +920,20 @@ function openProductModal(id) {
 }
 
 function renderModalOptions() {
-  const rams = [8, 16];
-  const ssds = [256, 512];
+  const prod = state.activeModalProduct;
+  if (!prod) return;
+  const rams = prod.ramOptions || [{ val: prod.baseRam, label: `${prod.baseRam} Go ${prod.ramType || "DDR4"}`, delta: 0 }];
+  const ssds = prod.ssdOptions || [{ val: prod.baseSsd, label: formatSsdShort(prod.baseSsd), delta: 0 }];
   $("#modal-ram-opts").innerHTML = rams
     .map(
       (r) =>
-        `<button type="button" class="opt-pill ${state.modalRam === r ? "active" : ""}" data-ram="${r}">${r} Go DDR4</button>`
+        `<button type="button" dir="ltr" class="opt-pill ${String(state.modalRam) === String(r.val) ? "active" : ""}" data-ram="${r.val}">${r.label}</button>`
     )
     .join("");
   $("#modal-ssd-opts").innerHTML = ssds
     .map(
       (s) =>
-        `<button type="button" class="opt-pill ${state.modalSsd === s ? "active" : ""}" data-ssd="${s}">${s} Go NVMe</button>`
+        `<button type="button" dir="ltr" class="opt-pill ${String(state.modalSsd) === String(s.val) ? "active" : ""}" data-ssd="${s.val}">${s.label}</button>`
     )
     .join("");
 
@@ -590,7 +950,8 @@ function renderModalOptions() {
     .querySelectorAll(".opt-pill")
     .forEach((b) =>
       b.addEventListener("click", () => {
-        state.modalSsd = Number(b.dataset.ssd);
+        const raw = b.dataset.ssd;
+        state.modalSsd = isNaN(Number(raw)) ? raw : Number(raw);
         renderModalOptions();
         updateModalPrice();
       })
@@ -601,11 +962,12 @@ function updateModalPrice() {
   const prod = state.activeModalProduct;
   if (!prod) return;
   const finalPrice = calcProductPrice(prod, state.modalRam, state.modalSsd);
+  const ssdText = formatSsdShort(state.modalSsd);
   $("#modal-price").textContent = formatPrice(finalPrice);
   const waText =
     state.lang === "ar"
-      ? `السلام عليكم Electro Sasa، بغيت نطلب: ${prod.name} (${state.modalRam} Go RAM / ${state.modalSsd} Go SSD) بثمن ${formatPrice(finalPrice)}.`
-      : `Bonjour Electro Sasa, je souhaite commander : ${prod.name} (${state.modalRam} Go RAM / ${state.modalSsd} Go SSD) à ${formatPrice(finalPrice)}.`;
+      ? `السلام عليكم Electro Sasa، بغيت نطلب: ${prod.name} (${state.modalRam} Go RAM / ${ssdText}) بثمن ${formatPrice(finalPrice)}.`
+      : `Bonjour Electro Sasa, je souhaite commander : ${prod.name} (${state.modalRam} Go RAM / ${ssdText}) à ${formatPrice(finalPrice)}.`;
   $("#modal-wa-btn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 }
 
@@ -653,8 +1015,8 @@ function renderCart() {
         <img src="${item.image}" alt="${item.name}" />
         <div>
           <div class="cart-item-title">${item.name}</div>
-          <div class="cart-item-cfg">${item.ram} Go RAM • ${item.ssd} Go NVMe</div>
-          <div class="cart-item-price">${formatPrice(item.price)}</div>
+          <div class="cart-item-cfg" dir="ltr">${item.ram} Go RAM • ${formatSsdShort(item.ssd)}</div>
+          <div class="cart-item-price" dir="ltr">${formatPrice(item.price)}</div>
         </div>
         <div class="cart-qty">
           <button type="button" data-cart-act="dec" data-idx="${idx}" aria-label="Decrease">−</button>
@@ -672,7 +1034,7 @@ function buildOrderMessage() {
   const phone = $("#cust-phone").value.trim() || "-";
   const total = state.cart.reduce((s, x) => s + x.price * x.qty, 0);
   const lines = state.cart.map(
-    (c, i) => `${i + 1}. ${c.name} (${c.ram} Go RAM / ${c.ssd} Go SSD) x${c.qty} — ${formatPrice(c.price * c.qty)}`
+    (c, i) => `${i + 1}. ${c.name} (${c.ram} Go RAM / ${formatSsdShort(c.ssd)}) x${c.qty} — ${formatPrice(c.price * c.qty)}`
   );
   return [
     "طلب جديد من موقع ELECTRO SASA 💻",
