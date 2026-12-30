@@ -496,11 +496,16 @@ const I18N = {
     nav_comparison: "علاش مستعمل برو؟",
     nav_faq: "الأسئلة الشائعة",
     cart_btn: "السلة",
-    hero_kicker: "متجر متخصص في الحواسيب المهنية المستوردة • شارع أنوال، الدار البيضاء",
-    hero_title: "حواسيب مستوردة برو، مفحوصة 100% وبضمان حقيقي.",
+    hero_kicker: "متجر الحواسيب الاحترافية | ELECTRO SASA",
+    hero_title_gold: "أقوى أجهزة اللابتوب الاحترافية",
+    hero_title_sub: "بأعلى كفاءة وضمان",
     hero_subtitle: "عوض ما تضيع فلوسك فـ بيسي جديد اقتصادي بمواصفات ضعيفة، اختار جودة الشركات العالمية (HP، Dell، Lenovo، Acer، ASUS) بأداء مضاعف، ثمن معقول، وتوصيل سريع 24h/48h لجميع المدن.",
-    hero_cta_browse: "تصفح الحواسيب المتوفرة",
-    hero_cta_wa: "استشارة مجانية عبر واتساب",
+    hero_cta_browse: "تسوق الآن ←",
+    hero_cta_wa: "اطلب عبر واتساب",
+    hero_delivery_note: "🚚 توصيل سريع 24h/48h لجميع المدن • الدار البيضاء (شارع أنوال)",
+    badge_qc_sub: "فحص تقني دقيق لكل جهاز",
+    badge_war_sub: "ضمان مكتوب وحقيقي",
+    badge_del_sub: "جميع مدن المغرب 🇲🇦",
     metric_pts: "+12 نقطة",
     metric_test: "فحص تقني لكل جهاز",
     metric_cond: "نظافة ممتازة وأصلية",
@@ -619,11 +624,16 @@ const I18N = {
     nav_comparison: "Pourquoi Pro ?",
     nav_faq: "FAQ",
     cart_btn: "Panier",
-    hero_kicker: "Boutique PC Pro Importés • Av. Anoual, Rue l'Hermitage, Casablanca",
-    hero_title: "PCs Pro Importés, Testés à 100% & Garantis au Maroc.",
+    hero_kicker: "Boutique Laptops Pro | ELECTRO SASA",
+    hero_title_gold: "Laptops Professionnels",
+    hero_title_sub: "Performances & Garantie Authentique",
     hero_subtitle: "Au lieu d'acheter du neuf entrée de gamme en plastique à performances limitées, profitez de gammes professionnelles (HP, Dell, Lenovo, Acer, ASUS) plus puissantes, moins chères et livrées en 24h/48h.",
-    hero_cta_browse: "Voir les PC disponibles",
-    hero_cta_wa: "Conseil gratuit WhatsApp",
+    hero_cta_browse: "Explorer Nos Offres →",
+    hero_cta_wa: "Commander sur WhatsApp",
+    hero_delivery_note: "🚚 Livraison rapide 24h/48h partout au Maroc • Av. Anoual, Casablanca",
+    badge_qc_sub: "Contrôle Qualité Rigoureux",
+    badge_war_sub: "Garantie Écrite & Support",
+    badge_del_sub: "Partout au Maroc 🇲🇦",
     metric_pts: "+12 points",
     metric_test: "Points de contrôle",
     metric_cond: "État propre Grade A+",
@@ -1649,6 +1659,7 @@ function buildOrderMessage() {
 
 // Event Wiring
 document.addEventListener("DOMContentLoaded", () => {
+  if (!$("#products-grid")) return;
   applyLanguage();
 
   $("#lang-toggle-btn").addEventListener("click", () => {

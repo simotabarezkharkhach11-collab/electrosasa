@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة والضمان | ELECTRO SASA Back-Office</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071222;
+      --card: #0c1d36;
+      --card-2: #102646;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-gold: rgba(244, 206, 106, 0.36);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --primary: #0ea5e9;
+      --gold: #f4ce6a;
+      --gold-dark: #c89525;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+      background: radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(244, 206, 106, 0.1), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .wrap { width: min(1240px, 100% - 28px); margin-inline: auto; padding-block: 18px 48px; }
+
+    /* Top Bar */
+    .admin-header {
+      background: rgba(12, 29, 54, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+    .admin-brand { display: flex; align-items: center; gap: 12px; }
+    .admin-brand img { width: 42px; height: 42px; object-fit: contain; }
+    .admin-brand strong { display: block; font-size: 1.05rem; letter-spacing: 0.03em; }
+    .admin-brand span { font-size: 0.78rem; color: var(--gold); font-weight: 700; }
+
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f5d376 0%, #c89525 100%);
+      color: #071222;
+      border-color: transparent;
+    }
+    .btn-back {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .btn-back:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 17px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      opacity: 0.7;
+    }
+    .kpi-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.55rem; font-weight: 900; margin-top: 4px; color: #ffffff; }
+    .kpi-sub { font-size: 0.76rem; color: var(--gold); font-weight: 700; margin-top: 2px; }
+
+    .panel[hidden] { display: none; }
+
+    /* Layout Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .box-head h2 { font-size: 1rem; font-weight: 900; color: var(--gold); }
+    .box-head span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.78rem; font-weight: 800; color: #cbd5e1; }
+    .field input, .field select, .field textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .dropzone {
+      border: 1.5px dashed rgba(56, 189, 248, 0.48);
+      background: rgba(14, 165, 233, 0.06);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .dropzone img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .q-pill {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-pill:hover, .q-pill.on { border-color: var(--gold); color: var(--gold); background: rgba(244, 206, 106, 0.12); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f5d376 0%, #c89525 100%); color: #071222; }
+    .btn-blue { background: #0ea5e9; color: #ffffff; }
+    .btn-green { background: #22c55e; color: #071222; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: #ffffff; }
+
+    /* Stock list */
+    .stock-toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .stock-toolbar input, .stock-toolbar select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+    .stock-toolbar input { flex: 1; min-width: 170px; }
+    .stock-scroll { display: flex; flex-direction: column; gap: 10px; max-height: 680px; overflow-y: auto; padding-inline-end: 4px; }
+    .stock-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .stock-item img { width: 68px; height: 68px; border-radius: 10px; object-fit: cover; }
+    .stock-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .stock-title { font-size: 0.9rem; font-weight: 800; }
+    .stock-price { font-size: 0.92rem; font-weight: 900; color: var(--gold); }
+    .stock-specs { font-size: 0.74rem; color: var(--muted); margin-block: 3px 6px; }
+    .stock-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-btn.gold { border-color: var(--border-gold); color: var(--gold); }
+    .st-pill { font-size: 0.71rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; cursor: pointer; border: none; }
+    .st-avail { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .st-res { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .st-sold { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+
+    /* Official PDF Warranty Certificate */
+    .cert-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      border: 3px solid #0b2042;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      padding: 24px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1.5px solid #d4a12a;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .cert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+      position: relative;
+      z-index: 1;
+    }
+    .cert-brand { display: flex; align-items: center; gap: 11px; }
+    .cert-brand img { width: 52px; height: 52px; object-fit: contain; }
+    .cert-brand h3 { font-size: 1.15rem; font-weight: 900; color: #071426; letter-spacing: 0.03em; }
+    .cert-brand p { font-size: 0.74rem; color: #475569; font-weight: 700; }
+    .cert-seal {
+      background: linear-gradient(135deg, #071426, #0f2c59);
+      color: #f4ce6a;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d4a12a;
+      text-align: center;
+    }
+    .cert-seal strong { display: block; font-size: 0.88rem; }
+    .cert-seal span { font-size: 0.7rem; color: #e2e8f0; }
+
+    .cert-banner {
+      margin-block: 14px;
+      background: linear-gradient(90deg, #071426, #13366d);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cert-banner strong { color: #f4ce6a; font-size: 0.95rem; }
+    .cert-banner span { font-size: 0.78rem; font-weight: 700; }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+    .cert-field {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .cert-field small { display: block; font-size: 0.69rem; color: #64748b; font-weight: 700; }
+    .cert-field strong { font-size: 0.84rem; color: #0f172a; }
+
+    .cert-checks {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.75rem;
+      color: #78350f;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .cert-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #cbd5e1;
+      font-size: 0.74rem;
+      color: #475569;
+    }
+    .cert-stamp {
+      border: 2px solid #0b2042;
+      color: #0b2042;
+      border-radius: 10px;
+      padding: 6px 14px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.76rem;
+    }
+
+    .code-out {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.76rem;
+      color: #93c5fd;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 10px;
+      direction: ltr;
+    }
+
+    .log-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .log-table th, .log-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: start; }
+    .log-table th { color: var(--gold); font-weight: 800; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-start: 50%;
+      transform: translateX(50%);
+      background: var(--gold);
+      color: #071222;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      z-index: 300;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 920px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .form-grid, .cert-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print ONLY the official Warranty PDF Certificate */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .admin-header, .kpi-grid, #tab-stock, #tab-sync, .warranty-controls, .toast { display: none !important; }
+      #tab-warranty { display: block !important; }
+      #tab-warranty .split-grid { display: block !important; }
+      .cert-sheet { box-shadow: none !important; margin: 0 !important; width: 100% !important; }
+      .wrap { width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="admin-header">
+      <div class="admin-brand">
+        <img src="assets/logo-shield.png" alt="Electro Sasa" />
+        <div>
+          <strong>ELECTRO SASA — Back-Office</strong>
+          <span>إدارة الحواسيب الاحترافية وشهادات الضمان (3 أشهر)</span>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="stock">💻 المخزون والإضافة (21)</button>
+        <button type="button" class="tab-btn" data-tab="warranty">📄 شهادة الضمان PDF</button>
+        <button type="button" class="tab-btn" data-tab="sync">☁️ سجل الضمانات والنشر</button>
+      </nav>
+
+      <a href="index.html" class="btn-back">← رجوع للمتجر</a>
+    </header>
+
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">الحواسيب المتوفرة فالسيت</div>
+        <div class="kpi-val" id="kpi-count">21 PC</div>
+        <div class="kpi-sub" id="kpi-brands">HP • Dell • Lenovo • Acer • ASUS</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">القيمة الإجمالية للمخزون</div>
+        <div class="kpi-val" id="kpi-stock-val" dir="ltr">0 DH</div>
+        <div class="kpi-sub">ثمن البيع الكلي للستوك</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">المبيعات المسجلة بالضمان</div>
+        <div class="kpi-val" id="kpi-sales-val" dir="ltr">0 DH</div>
+        <div class="kpi-sub">تحسب تلقائياً من وصولات الضمان</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">شهادات الضمان PDF</div>
+        <div class="kpi-val" id="kpi-certs">0</div>
+        <div class="kpi-sub">ضمان مكتوب 3 أشهر</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: STOCK & PC SPEC BUILDER -->
+    <section id="tab-stock" class="panel">
+      <div class="split-grid">
+        <!-- Spec Builder Form -->
+        <div class="box">
+          <div class="box-head">
+            <h2>+ إضافة حاسوب جديد أو توليد بوست</h2>
+            <span>حساب تلقائي للأداء + جاهز للنشر</span>
+          </div>
+
+          <label class="dropzone" for="b-photo-input">
+            <div style="text-align: start;">
+              <strong style="display:block;font-size:0.86rem;color:#38bdf8;">📷 اسحب أو اختار صورة الحاسوب</strong>
+              <span id="b-photo-name" style="font-size:0.75rem;color:var(--muted);">كيتحول تلقائياً لـ JPG جاهز للموقع</span>
+            </div>
+            <img id="b-photo-preview" src="assets/stock-20-hp-840-g8-i7.jpg" alt="Preview" />
+            <input type="file" id="b-photo-input" accept="image/*" hidden />
+          </label>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>الماركة (Marque)</label>
+              <select id="b-brand">
+                <option value="HP">HP</option>
+                <option value="Dell">Dell</option>
+                <option value="Lenovo">Lenovo</option>
+                <option value="Acer">Acer</option>
+                <option value="ASUS">ASUS</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>اسم الموديل</label>
+              <input id="b-name" type="text" value="HP EliteBook 840 G9" />
+            </div>
+            <div class="field">
+              <label>المعالج (CPU)</label>
+              <input id="b-gen" type="text" dir="ltr" value="i5-1245U (12ème Gén)" />
+            </div>
+            <div class="field">
+              <label>كارت الشاشة (GPU)</label>
+              <input id="b-gpu" type="text" dir="ltr" value="Intel Iris Xe" />
+            </div>
+            <div class="field">
+              <label>الرام (RAM Go)</label>
+              <select id="b-ram">
+                <option value="8">8 Go DDR4</option>
+                <option value="16" selected>16 Go DDR4/DDR5</option>
+                <option value="32">32 Go DDR4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>التخزين (SSD Go)</label>
+              <select id="b-ssd">
+                <option value="256">256 Go NVMe</option>
+                <option value="512" selected>512 Go NVMe</option>
+                <option value="1000">1 To NVMe</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>الشاشة</label>
+              <input id="b-screen" type="text" dir="ltr" value='14" FHD IPS' />
+            </div>
+            <div class="field">
+              <label>الثمن (DH)</label>
+              <input id="b-price" type="number" dir="ltr" step="50" value="4300" />
+            </div>
+          </div>
+
+          <div class="pill-row" style="margin-top:10px;">
+            <span style="font-size:0.75rem;color:var(--muted);font-weight:700;">تقييم الخدمة المتوقّع:</span>
+            <span id="b-auto-tier" style="font-size:0.78rem;color:var(--gold);font-weight:800;">⚡ أداء احترافي عالي (3/4)</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" id="b-gen-code">⚙️ توليد كود السيت + بوست</button>
+            <button type="button" class="btn btn-green" id="b-copy-fb">📋 نسخ إعلان Facebook</button>
+            <button type="button" class="btn btn-blue" id="b-to-warranty">📄 تعبئة شهادة الضمان</button>
+          </div>
+
+          <pre id="b-code-out" class="code-out" hidden></pre>
+        </div>
+
+        <!-- Existing 21 Stock List -->
+        <div class="box">
+          <div class="box-head">
+            <h2>الأجهزة المتوفرة حالياً (21)</h2>
+            <span>اضغط لإصدار ضمان PDF أو تغيير الحالة</span>
+          </div>
+
+          <div class="stock-toolbar">
+            <input type="search" id="s-search" placeholder="ابحث بالموديل أو GPU..." />
+            <select id="s-brand">
+              <option value="all">كل الماركات</option>
+              <option value="HP">HP</option>
+              <option value="Dell">Dell</option>
+              <option value="Lenovo">Lenovo</option>
+              <option value="Acer">Acer</option>
+              <option value="ASUS">ASUS</option>
+            </select>
+          </div>
+
+          <div class="stock-scroll" id="s-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OFFICIAL 3-MONTH WARRANTY PDF -->
+    <section id="tab-warranty" class="panel" hidden>
+      <div class="split-grid">
+        <!-- Warranty Form Controls -->
+        <div class="box warranty-controls">
+          <div class="box-head">
+            <h2>تعبئة شهادة الضمان (3 أشهر)</h2>
+            <span>املأ بيانات الزبون واطبعها PDF فوراً</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>رقم الشهادة</label>
+              <input id="w-num" type="text" dir="ltr" />
+            </div>
+            <div class="field">
+              <label>تاريخ البيع (بداية الضمان)</label>
+              <input id="w-date" type="date" dir="ltr" />
+            </div>
+            <div class="field">
+              <label>اسم الزبون الكامل</label>
+              <input id="w-client" type="text" placeholder="مثال: أمين العلمي" />
+            </div>
+            <div class="field">
+              <label>هاتف / واتساب الزبون</label>
+              <input id="w-phone" type="tel" dir="ltr" placeholder="06XXXXXXXX" />
+            </div>
+            <div class="field">
+              <label>المدينة</label>
+              <input id="w-city" type="text" value="الدار البيضاء" />
+            </div>
+            <div class="field">
+              <label>الرقم التسلسلي (S/N)</label>
+              <input id="w-sn" type="text" dir="ltr" placeholder="5CD1234XYZ" />
+            </div>
+            <div class="field full">
+              <label>اختار الموديل من المخزون (أو اكتب يدوياً)</label>
+              <select id="w-prod-select"></select>
+            </div>
+            <div class="field full">
+              <label>الموديل والمواصفات الدقيقة</label>
+              <input id="w-model" type="text" value="HP EliteBook 840 G8 (i7 11ème) • 16 Go / 512 Go NVMe" />
+            </div>
+            <div class="field">
+              <label>كارت الشاشة (GPU)</label>
+              <input id="w-gpu" type="text" dir="ltr" value="Intel Iris Xe" />
+            </div>
+            <div class="field">
+              <label>الثمن المؤدى (DH)</label>
+              <input id="w-price" type="number" dir="ltr" value="4500" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" id="w-print-btn">🖨️ حفظ / طباعة PDF + تسجيل الضمان</button>
+            <button type="button" class="btn btn-green" id="w-wa-btn">📲 إرسال ملخص الضمان فـ واتساب</button>
+          </div>
+        </div>
+
+        <!-- Live Official A4 Certificate Preview -->
+        <div class="cert-sheet" id="cert-sheet">
+          <div class="cert-top">
+            <div class="cert-brand">
+              <img src="assets/logo-shield.png" alt="Electro Sasa Logo" />
+              <div>
+                <h3>ELECTRO SASA</h3>
+                <p>شارع أنوال، زنقة ليرميتاج — الدار البيضاء</p>
+                <p dir="ltr">+212 669-484352 • electrosasa.com</p>
+              </div>
+            </div>
+            <div class="cert-seal">
+              <strong>شهادة ضمان رسمية</strong>
+              <span>CERTIFICAT DE GARANTIE • 3 MOIS</span>
+            </div>
+          </div>
+
+          <div class="cert-banner">
+            <strong>ضمان مكتوب حقيقي لمدة 3 أشهر (90 يوماً)</strong>
+            <span dir="ltr" id="c-cert-no">N° ES-2026-0001</span>
+          </div>
+
+          <div class="cert-grid">
+            <div class="cert-field"><small>الزبون / Client</small><strong id="c-client">—</strong></div>
+            <div class="cert-field"><small>الهاتف والمدينة</small><strong id="c-contact">—</strong></div>
+            <div class="cert-field" style="grid-column:1 / -1;"><small>الجهاز والمواصفات / Modèle & Config</small><strong id="c-model" dir="ltr">—</strong></div>
+            <div class="cert-field"><small>كارت الشاشة / GPU</small><strong id="c-gpu" dir="ltr">—</strong></div>
+            <div class="cert-field"><small>الرقم التسلسلي / S/N</small><strong id="c-sn" dir="ltr">—</strong></div>
+            <div class="cert-field"><small>تاريخ التسليم / Date d'achat</small><strong id="c-start" dir="ltr">—</strong></div>
+            <div class="cert-field"><small>نهاية الضمان / Fin de garantie (+3 Mois)</small><strong id="c-end" dir="ltr" style="color:#0369a1;">—</strong></div>
+            <div class="cert-field"><small>الثمن / Montant</small><strong id="c-price" dir="ltr">—</strong></div>
+            <div class="cert-field"><small>الملحقات / Accessoires</small><strong>شاحن أصلي + Windows Pro</strong></div>
+          </div>
+
+          <div class="cert-checks">
+            ✓ تم اجتياز الفحص التقني الكامل (+12 نقطة: المعالج، التبريد، الشاشة IPS، الرام، SSD NVMe والبطارية).
+            يشمل الضمان العيوب التقنية في اللوحة الأم والمعالج والرام والـ SSD ولا يشمل الكسر أو السوائل.
+          </div>
+
+          <div class="cert-foot">
+            <div>
+              <strong>ELECTRO SASA — الدار البيضاء</strong>
+              <div>المحل: شارع أنوال، زنقة ليرميتاج (Av. Anoual, Rue l'Hermitage)</div>
+              <div>توصيل وخدمة ما بعد البيع جميع المدن 🇲🇦</div>
+            </div>
+            <div class="cert-stamp">
+              ختم المحل المعتمد<br />
+              ELECTRO SASA<br />
+              <span style="font-size:0.68rem;color:#0369a1;">Garantie 3 Mois ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WARRANTY LOG & GITHUB DIRECT PUBLISH -->
+    <section id="tab-sync" class="panel" hidden>
+      <div class="split-grid">
+        <div class="box">
+          <div class="box-head">
+            <h2>سجل شهادات الضمان المصدرة</h2>
+            <span>محفوظ محلياً فمتصفحك</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>الشهادة</th>
+                  <th>الزبون</th>
+                  <th>الجهاز</th>
+                  <th>نهاية الضمان</th>
+                  <th>الثمن</th>
+                </tr>
+              </thead>
+              <tbody id="log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>ربط النشر المباشر لـ GitHub (اختياري)</h2>
+            <span>آمن: التوكن كيبقى غير فمتصفحك</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
+            إلى بغيتي ترفع صورة بيسي جديد وتنشر فـ <strong dir="ltr">electrosasa.com</strong> بضغطة وحدة بلا ما تدخل لـ GitHub كل مرة، حط GitHub Personal Access Token ديالك هنا (كيتخزن فـ <code dir="ltr">localStorage</code> فهاد الجهاز بوحدو ومكتبعثش لحتى بلاصة أخرى).
+          </p>
+          <div class="field">
+            <label>GitHub Fine-grained / Classic Token (صلاحية Contents)</label>
+            <input id="gh-token" type="password" dir="ltr" placeholder="ghp_..." />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" id="gh-save-btn">💾 حفظ التوكن محلياً</button>
+            <button type="button" class="btn btn-blue" id="gh-test-btn">✓ تجربة الاتصال بـ GitHub</button>
+            <button type="button" class="btn btn-ghost" id="gh-clear-btn">مسح التوكن</button>
+          </div>
+          <div id="gh-status" style="font-size:0.8rem;margin-top:10px;color:var(--blue);font-weight:700;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js?v=7"></script>
+  <script>
+    (function () {
+      const toast = (msg) => {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(window.__admToast);
+        window.__admToast = setTimeout(() => (el.hidden = true), 2600);
+      };
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const t = btn.dataset.tab;
+          document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== "tab-" + t));
+        });
+      });
+
+      const list = typeof PRODUCTS !== "undefined" ? PRODUCTS : [];
+      const statusMap = JSON.parse(localStorage.getItem("es_admin_status") || "{}");
+      const certLogs = JSON.parse(localStorage.getItem("es_admin_certs") || "[]");
+
+      function updateKPIs() {
+        const avail = list.filter((p) => (statusMap[p.id] || "available") !== "sold");
+        const totalStock = avail.reduce((s, p) => s + p.price, 0);
+        const totalSales = certLogs.reduce((s, c) => s + (Number(c.price) || 0), 0);
+        document.getElementById("kpi-count").textContent = `${avail.length} PC`;
+        document.getElementById("kpi-stock-val").textContent = `${totalStock.toLocaleString("fr-FR")} DH`;
+        document.getElementById("kpi-sales-val").textContent = `${totalSales.toLocaleString("fr-FR")} DH`;
+        document.getElementById("kpi-certs").textContent = String(certLogs.length);
+      }
+
+      // Populate Stock & Warranty selector
+      const prodSel = document.getElementById("w-prod-select");
+      prodSel.innerHTML = `<option value="">-- اختار جهاز من المخزون (${list.length}) --</option>` +
+        list.map((p) => `<option value="${p.id}">${p.name} — ${p.price.toLocaleString("fr-FR")} DH</option>`).join("");
+
+      function renderStock() {
+        const q = document.getElementById("s-search").value.trim().toLowerCase();
+        const b = document.getElementById("s-brand").value;
+        const filtered = list.filter((p) => {
+          if (b !== "all" && p.brand !== b) return false;
+          if (q && !`${p.name} ${p.gen} ${p.gpu} ${p.brand}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const stMeta = {
+          available: { txt: "متوفر", cls: "st-avail" },
+          reserved: { txt: "محجوز", cls: "st-res" },
+          sold: { txt: "تباع", cls: "st-sold" }
+        };
+
+        document.getElementById("s-list").innerHTML = filtered.map((p) => {
+          const st = statusMap[p.id] || "available";
+          const m = stMeta[st] || stMeta.available;
+          return `
+            <div class="stock-item">
+              <img src="${p.image}" alt="${p.name}" />
+              <div>
+                <div class="stock-meta">
+                  <span class="stock-title">${p.name}</span>
+                  <span class="stock-price" dir="ltr">${p.price.toLocaleString("fr-FR")} DH</span>
+                </div>
+                <div class="stock-specs" dir="ltr">${p.gen} • ${p.gpu} • ${p.baseRam} Go • ${p.baseSsd} Go</div>
+                <div class="stock-actions">
+                  <button type="button" class="st-pill ${m.cls}" data-cycle="${p.id}">${m.txt}</button>
+                  <button type="button" class="mini-btn gold" data-war="${p.id}">📄 ضمان PDF</button>
+                  <button type="button" class="mini-btn" data-fb="${p.id}">📋 بوست FB</button>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+        document.querySelectorAll("[data-cycle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.cycle;
+            const order = ["available", "reserved", "sold"];
+            const cur = statusMap[id] || "available";
+            statusMap[id] = order[(order.indexOf(cur) + 1) % order.length];
+            localStorage.setItem("es_admin_status", JSON.stringify(statusMap));
+            renderStock();
+            updateKPIs();
+          });
+        });
+
+        document.querySelectorAll("[data-war]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = list.find((x) => x.id === btn.dataset.war);
+            if (!p) return;
+            fillWarrantyFromProduct(p);
+            document.querySelector('.tab-btn[data-tab="warranty"]').click();
+          });
+        });
+
+        document.querySelectorAll("[data-fb]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = list.find((x) => x.id === btn.dataset.fb);
+            if (!p) return;
+            const post = [
+              `💻 متوفر الآن عند ELECTRO SASA — الدار البيضاء`,
+              `🔹 ${p.name}`,
+              `⚡ المعالج: ${p.gen}`,
+              `🎮 كارت الشاشة: ${p.gpu}`,
+              `🧠 الرام: ${p.baseRam} Go | 💾 التخزين: ${p.baseSsd} Go NVMe`,
+              `💰 الثمن: ${p.price.toLocaleString("fr-FR")} DH`,
+              `✅ ضمان حقيقي مكتوب 3 أشهر + شاحن أصلي`,
+              `🚚 توصيل سريع 24h/48h لجميع المدن 🇲🇦`,
+              `📲 واتساب: +212 669-484352 | 🌐 electrosasa.com`
+            ].join("\n");
+            navigator.clipboard?.writeText(post).catch(() => {});
+            toast("تنسخ بوست فيسبوك ديال " + p.name + " ✓");
+          });
+        });
+      }
+
+      document.getElementById("s-search").addEventListener("input", renderStock);
+      document.getElementById("s-brand").addEventListener("change", renderStock);
+
+      // Spec Builder & Image preview
+      let uploadedDataUrl = "";
+      document.getElementById("b-photo-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        document.getElementById("b-photo-name").textContent = file.name;
+        const r = new FileReader();
+        r.onload = () => {
+          uploadedDataUrl = r.result;
+          document.getElementById("b-photo-preview").src = uploadedDataUrl;
+        };
+        r.readAsDataURL(file);
+      });
+
+      function calcAutoLevel() {
+        const gpu = document.getElementById("b-gpu").value.toLowerCase();
+        const gen = document.getElementById("b-gen").value.toLowerCase();
+        const ram = Number(document.getElementById("b-ram").value);
+        let lv = 2;
+        if (gpu.includes("gtx") || gpu.includes("rtx") || gen.includes("ultra") || gen.includes("ryzen ai")) lv = 4;
+        else if (gpu.includes("iris") || gpu.includes("mx") || gpu.includes("radeon") || ram >= 16) lv = 3;
+        if (gen.includes("6ème")) lv = 1;
+        const names = {
+          1: "⚡ أداء اقتصادي ومكتبي (1/4)",
+          2: "⚡ عملي متوسط للدراسة والمحاسبة (2/4)",
+          3: "⚡ احترافي عالي للبرمجة والديزاين (3/4)",
+          4: "⚡ قوي جداً للمونتاج، الهندسة والذكاء الاصطناعي (4/4)"
+        };
+        document.getElementById("b-auto-tier").textContent = names[lv];
+        return lv;
+      }
+      ["b-gen", "b-gpu", "b-ram"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", calcAutoLevel);
+        document.getElementById(id).addEventListener("change", calcAutoLevel);
+      });
+      calcAutoLevel();
+
+      document.getElementById("b-gen-code").addEventListener("click", () => {
+        const brand = document.getElementById("b-brand").value;
+        const name = document.getElementById("b-name").value.trim();
+        const gen = document.getElementById("b-gen").value.trim();
+        const gpu = document.getElementById("b-gpu").value.trim();
+        const ram = Number(document.getElementById("b-ram").value);
+        const ssd = Number(document.getElementById("b-ssd").value);
+        const screen = document.getElementById("b-screen").value.trim();
+        const price = Number(document.getElementById("b-price").value) || 3500;
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+        const lv = calcAutoLevel();
+
+        const obj = {
+          id: slug,
+          brand,
+          name,
+          gen,
+          gpu,
+          baseRam: ram,
+          baseSsd: ssd,
+          ramType: "DDR4",
+          ramOptions: [{ val: ram, label: `${ram} Go DDR4`, delta: 0 }],
+          ssdOptions: [{ val: ssd, label: `${ssd} Go NVMe`, delta: 0 }],
+          screen,
+          battery: "Excellente • Chargeur Original",
+          price,
+          image: `assets/${slug}.jpg`,
+          badgeAr: `الأحدث • ${brand}`,
+          badgeFr: `Nouveau • ${brand}`,
+          taglineAr: `${gen} مع كارت ${gpu} و ${ram} Go RAM و ${ssd} Go SSD.`,
+          taglineFr: `${gen}, GPU ${gpu}, ${ram} Go RAM et ${ssd} Go NVMe.`,
+          usages: ["study", "dev", "business"],
+          score: 85 + lv
+        };
+
+        const out = document.getElementById("b-code-out");
+        out.hidden = false;
+        out.textContent = "// ألصق هذا الكود في أول مصفوفة PRODUCTS في app.js:\n" + JSON.stringify(obj, null, 2) + ",";
+        navigator.clipboard?.writeText(out.textContent).catch(() => {});
+        toast("تولّد الكود وتنسخ ✓");
+      });
+
+      document.getElementById("b-copy-fb").addEventListener("click", () => {
+        const name = document.getElementById("b-name").value;
+        const gen = document.getElementById("b-gen").value;
+        const gpu = document.getElementById("b-gpu").value;
+        const ram = document.getElementById("b-ram").value;
+        const ssd = document.getElementById("b-ssd").value;
+        const price = Number(document.getElementById("b-price").value) || 0;
+        const post = [
+          `💻 متوفر الآن عند ELECTRO SASA — الدار البيضاء`,
+          `🔹 ${name}`,
+          `⚡ المعالج: ${gen}`,
+          `🎮 كارت الشاشة: ${gpu}`,
+          `🧠 الرام: ${ram} Go | 💾 التخزين: ${ssd} Go NVMe`,
+          `💰 الثمن: ${price.toLocaleString("fr-FR")} DH فقط`,
+          `✅ ضمان حقيقي مكتوب 3 أشهر + شاحن أصلي`,
+          `🚚 توصيل سريع 24h/48h لجميع مدن المغرب 🇲🇦`,
+          `📲 واتساب: +212 669-484352 | 🌐 electrosasa.com`
+        ].join("\n");
+        navigator.clipboard?.writeText(post).catch(() => {});
+        toast("تنسخ نص إعلان Facebook ✓");
+      });
+
+      document.getElementById("b-to-warranty").addEventListener("click", () => {
+        document.getElementById("w-model").value = `${document.getElementById("b-name").value} (${document.getElementById("b-gen").value}) • ${document.getElementById("b-ram").value} Go / ${document.getElementById("b-ssd").value} Go`;
+        document.getElementById("w-gpu").value = document.getElementById("b-gpu").value;
+        document.getElementById("w-price").value = document.getElementById("b-price").value;
+        syncCert();
+        document.querySelector('.tab-btn[data-tab="warranty"]').click();
+      });
+
+      // Warranty Generator
+      const todayISO = new Date().toISOString().slice(0, 10);
+      document.getElementById("w-date").value = todayISO;
+      document.getElementById("w-num").value = `ES-2026-${String(certLogs.length + 101).padStart(4, "0")}`;
+
+      function fillWarrantyFromProduct(p) {
+        document.getElementById("w-prod-select").value = p.id;
+        document.getElementById("w-model").value = `${p.name} (${p.gen}) • ${p.baseRam} Go / ${p.baseSsd} Go`;
+        document.getElementById("w-gpu").value = p.gpu;
+        document.getElementById("w-price").value = p.price;
+        syncCert();
+      }
+
+      prodSel.addEventListener("change", () => {
+        const p = list.find((x) => x.id === prodSel.value);
+        if (p) fillWarrantyFromProduct(p);
+      });
+
+      function add3Months(isoDate) {
+        if (!isoDate) return "—";
+        const d = new Date(isoDate + "T00:00:00");
+        d.setMonth(d.getMonth() + 3);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function syncCert() {
+        const num = document.getElementById("w-num").value || "ES-2026-0001";
+        const start = document.getElementById("w-date").value || todayISO;
+        const end = add3Months(start);
+        const client = document.getElementById("w-client").value.trim() || "زبون Electro Sasa";
+        const phone = document.getElementById("w-phone").value.trim() || "—";
+        const city = document.getElementById("w-city").value.trim() || "الدار البيضاء";
+        const sn = document.getElementById("w-sn").value.trim() || "—";
+        const model = document.getElementById("w-model").value.trim() || "—";
+        const gpu = document.getElementById("w-gpu").value.trim() || "—";
+        const price = Number(document.getElementById("w-price").value) || 0;
+
+        document.getElementById("c-cert-no").textContent = "N° " + num;
+        document.getElementById("c-client").textContent = client;
+        document.getElementById("c-contact").textContent = `${phone} • ${city}`;
+        document.getElementById("c-model").textContent = model;
+        document.getElementById("c-gpu").textContent = gpu;
+        document.getElementById("c-sn").textContent = sn;
+        document.getElementById("c-start").textContent = start;
+        document.getElementById("c-end").textContent = end;
+        document.getElementById("c-price").textContent = `${price.toLocaleString("fr-FR")} DH`;
+      }
+
+      ["w-num", "w-date", "w-client", "w-phone", "w-city", "w-sn", "w-model", "w-gpu", "w-price"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", syncCert);
+      });
+      syncCert();
+
+      function renderLogs() {
+        const tb = document.getElementById("log-tbody");
+        if (!certLogs.length) {
+          tb.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">مازال ما تسجلات حتى شهادة ضمان — اطبع أول شهادة باش تبان هنا!</td></tr>`;
+          return;
+        }
+        tb.innerHTML = certLogs.slice().reverse().map((c) => `
+          <tr>
+            <td dir="ltr">${c.num}</td>
+            <td>${c.client}</td>
+            <td dir="ltr">${c.model}</td>
+            <td dir="ltr" style="color:#86efac;">${c.end}</td>
+            <td dir="ltr" style="color:var(--gold);">${Number(c.price).toLocaleString("fr-FR")} DH</td>
+          </tr>`).join("");
+      }
+
+      document.getElementById("w-print-btn").addEventListener("click", () => {
+        syncCert();
+        const entry = {
+          num: document.getElementById("w-num").value,
+          client: document.getElementById("w-client").value.trim() || "زبون Electro Sasa",
+          model: document.getElementById("w-model").value.trim(),
+          end: add3Months(document.getElementById("w-date").value),
+          price: Number(document.getElementById("w-price").value) || 0
+        };
+        if (!certLogs.some((x) => x.num === entry.num)) {
+          certLogs.push(entry);
+          localStorage.setItem("es_admin_certs", JSON.stringify(certLogs));
+          updateKPIs();
+          renderLogs();
+        }
+        window.print();
+      });
+
+      document.getElementById("w-wa-btn").addEventListener("click", () => {
+        syncCert();
+        const start = document.getElementById("w-date").value;
+        const end = add3Months(start);
+        const msg = [
+          `🛡️ شهادة الضمان الرسمية — ELECTRO SASA`,
+          `رقم الشهادة: ${document.getElementById("w-num").value}`,
+          `الزبون: ${document.getElementById("w-client").value || "زبوننا الكريم"}`,
+          `الجهاز: ${document.getElementById("w-model").value}`,
+          `S/N: ${document.getElementById("w-sn").value || "-"}`,
+          `بداية الضمان: ${start}`,
+          `نهاية الضمان (3 أشهر): ${end}`,
+          `📍 شارع أنوال، زنقة ليرميتاج — الدار البيضاء`
+        ].join("\n");
+        window.open(`https://wa.me/212669484352?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      });
+
+      // GitHub Local Token Management
+      const tokenInput = document.getElementById("gh-token");
+      tokenInput.value = localStorage.getItem("es_gh_pat") || "";
+      document.getElementById("gh-save-btn").addEventListener("click", () => {
+        localStorage.setItem("es_gh_pat", tokenInput.value.trim());
+        document.getElementById("gh-status").textContent = "✓ تم حفظ التوكن محلياً داخل متصفحك فقط.";
+      });
+      document.getElementById("gh-clear-btn").addEventListener("click", () => {
+        localStorage.removeItem("es_gh_pat");
+        tokenInput.value = "";
+        document.getElementById("gh-status").textContent = "تم مسح التوكن من المتصفح.";
+      });
+      document.getElementById("gh-test-btn").addEventListener("click", async () => {
+        const tok = tokenInput.value.trim();
+        const stEl = document.getElementById("gh-status");
+        if (!tok) { stEl.textContent = "أدخل GitHub Token أولاً."; return; }
+        stEl.textContent = "جاري التحقق من الحساب...";
+        try {
+          const r = await fetch("https://api.github.com/repos/simotabarezkharkhach11-collab/electrosasa", {
+            headers: { Authorization: `Bearer ${tok}` }
+          });
+          if (r.ok) stEl.textContent = "✓ الاتصال ناجح بالريبوزيتوري simotabarezkharkhach11-collab/electrosasa!";
+          else stEl.textContent = `⚠ فشل التحقق (HTTP ${r.status}).`;
+        } catch (err) {
+          stEl.textContent = "⚠ خطأ في الشبكة أثناء التحقق.";
+        }
+      });
+
+      renderStock();
+      renderLogs();
+      updateKPIs();
+    })();
+  </script>
+</body>
+</html>

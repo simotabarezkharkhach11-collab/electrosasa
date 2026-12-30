@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Top Announcement Strip -->
@@ -94,21 +94,38 @@
   <main id="top">
     <!-- Hero Section -->
     <section class="hero">
+      <svg class="hero-circuit-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke-width="1.4" opacity="0.26">
+          <path d="M980 60 H1080 V130 H1160 M1030 60 V180 L970 240 H860" stroke="#f3cd69" />
+          <path d="M1120 220 H1020 L960 280 H840 M1070 290 H1180 V380 H1090" stroke="#38bdf8" />
+          <path d="M120 80 H40 V190 H140 M90 480 H240 L290 430 H380" stroke="#f3cd69" />
+          <rect x="1038" y="118" width="54" height="54" rx="8" stroke="#f3cd69" />
+          <rect x="1052" y="132" width="26" height="26" rx="4" stroke="#38bdf8" />
+          <circle cx="860" cy="240" r="4" fill="#f3cd69" />
+          <circle cx="840" cy="280" r="4" fill="#38bdf8" />
+          <circle cx="380" cy="430" r="4" fill="#f3cd69" />
+        </g>
+      </svg>
+
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="hero-kicker" data-i18n="hero_kicker">متجر متخصص في الحواسيب المهنية المستوردة • شارع أنوال، الدار البيضاء</p>
-          <h1 class="hero-title" data-i18n="hero_title">حواسيب مستوردة برو، مفحوصة 100% وبضمان حقيقي.</h1>
+          <span class="hero-kicker-pill" data-i18n="hero_kicker">متجر الحواسيب الاحترافية | ELECTRO SASA</span>
+          <h1 class="hero-title">
+            <span class="hero-title-gold" data-i18n="hero_title_gold">أقوى أجهزة اللابتوب الاحترافية</span>
+            <span data-i18n="hero_title_sub">بأعلى كفاءة وضمان</span>
+          </h1>
           <p class="hero-subtitle" data-i18n="hero_subtitle">
             عوض ما تضيع فلوسك فـ بيسي جديد اقتصادي بمواصفات ضعيفة، اختار جودة الشركات العالمية (HP، Dell، Lenovo، Acer، ASUS) بأداء مضاعف، ثمن معقول، وتوصيل سريع 24h/48h لجميع المدن.
           </p>
           <div class="hero-cta-group">
-            <a href="#catalog" class="btn btn-primary" id="hero-browse-btn" data-i18n="hero_cta_browse">تصفح الحواسيب المتوفرة</a>
-            <a href="https://wa.me/212669484352?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Electro%20Sasa%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%85%D8%B9%D8%A7%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%AD%D8%A7%D8%B3%D9%88%D8%A8" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="hero-wa-btn" data-i18n="hero_cta_wa">استشارة مجانية عبر واتساب</a>
+            <a href="#catalog" class="btn btn-gold" id="hero-browse-btn" data-i18n="hero_cta_browse">تسوق الآن ←</a>
+            <a href="https://wa.me/212669484352?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20Electro%20Sasa%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%85%D8%B9%D8%A7%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%AD%D8%A7%D8%B3%D9%88%D8%A8" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="hero-wa-btn" data-i18n="hero_cta_wa">اطلب عبر واتساب</a>
             <a href="https://www.facebook.com/people/Electro-Sasa/100063765690120/" target="_blank" rel="noopener noreferrer" class="btn btn-fb-ghost" id="hero-fb-btn" aria-label="صفحة Electro Sasa على Facebook">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.508 17.523 2 12 2S2 6.508 2 12.07c0 5.027 3.657 9.193 8.438 9.948v-7.038H7.898v-2.91h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.197 2.238.197v2.476h-1.26c-1.243 0-1.63.775-1.63 1.57v1.897h2.773l-.443 2.91h-2.33v7.038C18.343 21.263 22 17.097 22 12.07z"/></svg>
               <span data-i18n="hero_cta_fb">Facebook</span>
             </a>
           </div>
+          <p class="hero-delivery-note" data-i18n="hero_delivery_note">🚚 توصيل سريع 24h/48h لجميع المدن • الدار البيضاء (شارع أنوال)</p>
           <div class="hero-metrics">
             <div class="metric">
               <strong data-i18n="metric_pts">+12 نقطة</strong>
@@ -126,14 +143,35 @@
         </div>
 
         <div class="hero-media">
-          <div class="hero-photo-frame">
-            <img src="assets/stock-20-hp-840-g8-i7.jpg" alt="HP EliteBook 840 G8 i7 - Electro Sasa" class="hero-img" />
-            <div class="hero-caption-card">
-              <div>
-                <span class="caption-label" data-i18n="hero_card_label">الأكثر طلباً هاد الأسبوع</span>
-                <strong class="caption-title">HP EliteBook 840 G8 • Core i7 11ème / 16 Go / 512 Go NVMe</strong>
+          <div class="hero-stage">
+            <div class="hero-stage-frame">
+              <img src="assets/hero-circuit-stage.jpg" alt="Electro Sasa Pro Laptops — Blue & Gold Circuit Studio" class="hero-stage-img" />
+            </div>
+
+            <div class="hero-stage-badges">
+              <div class="hero-float-badge badge-qc">
+                <span class="float-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong dir="ltr">+12 Points QC</strong>
+                  <span data-i18n="badge_qc_sub">فحص تقني دقيق لكل جهاز</span>
+                </div>
               </div>
-              <a href="#catalog" class="caption-link" data-i18n="hero_card_btn">شوف العرض</a>
+
+              <div class="hero-float-badge badge-warranty">
+                <span class="float-icon" aria-hidden="true">🛡️</span>
+                <div>
+                  <strong dir="ltr">Garantie 3 Mois</strong>
+                  <span data-i18n="badge_war_sub">ضمان مكتوب وحقيقي</span>
+                </div>
+              </div>
+
+              <div class="hero-float-badge badge-delivery">
+                <span class="float-icon" aria-hidden="true">🚚</span>
+                <div>
+                  <strong dir="ltr">Livraison 24h/48h</strong>
+                  <span data-i18n="badge_del_sub">جميع مدن المغرب 🇲🇦</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -392,6 +430,7 @@
     </div>
     <div class="container footer-bottom">
       <span data-i18n="footer_copy">© 2026 Electro Sasa — جميع الحقوق محفوظة</span>
+      <a href="admin.html" class="footer-admin-link" id="footer-admin-link">⚙️ إدارة المتجر وشهادة الضمان</a>
     </div>
   </footer>
 
@@ -500,6 +539,6 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.508 17.523 2 12 2S2 6.508 2 12.07c0 5.027 3.657 9.193 8.438 9.948v-7.038H7.898v-2.91h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.197 2.238.197v2.476h-1.26c-1.243 0-1.63.775-1.63 1.57v1.897h2.773l-.443 2.91h-2.33v7.038C18.343 21.263 22 17.097 22 12.07z"/></svg>
   </a>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
